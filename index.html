@@ -14,7 +14,7 @@
       --sage-deep: #5e7260;
       --sage-ink: #f8faf6;
       --sage-accent: #f3e2d8;
-      --sage-border: rgba(248, 250, 246, 0.28);
+      --sage-border: rgba(248, 250, 246, 0.34);
 
       --peach: #f4f6f2;
       --peach-soft: #eaeee7;
@@ -48,7 +48,7 @@
       inset: 0;
       z-index: 1;
       pointer-events: none;
-      opacity: 0.11;
+      opacity: 0.06;
       mix-blend-mode: multiply;
       background-image:
         url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Cpath d='M0 120 C45 75, 75 45, 120 0 C165 45, 195 75, 240 120 C195 165, 165 195, 120 240 C75 195, 45 165, 0 120 Z' stroke='%235e7260' stroke-width='1.2' stroke-opacity='0.52'/%3E%3Cpath d='M120 28 C144 68, 172 96, 212 120 C172 144, 144 172, 120 212 C96 172, 68 144, 28 120 C68 96, 96 68, 120 28 Z' fill='%23cbb59c' fill-opacity='0.2' stroke='%237c907e' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M120 68 C134 92, 148 106, 172 120 C148 134, 134 148, 120 172 C106 148, 92 134, 68 120 C92 106, 106 92, 120 68 Z' fill='%23b79c84' fill-opacity='0.22' stroke='%235e7260' stroke-width='0.95' stroke-opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
@@ -60,7 +60,7 @@
       top: 0; left: 0; right: 0;
       height: 2px;
       z-index: 90;
-      background: rgba(83, 102, 86, 0.14);
+      background: rgba(83, 102, 86, 0.16);
       pointer-events: none;
     }
     .rail::after {
@@ -82,8 +82,8 @@
       gap: 6px;
       padding: 7px 11px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 250, 246, 0.35);
-      background: rgba(36, 48, 38, 0.36);
+      border: 1px solid rgba(255, 250, 246, 0.48);
+      background: rgba(36, 48, 38, 0.78);
       backdrop-filter: blur(8px);
       color: #fffaf6;
       font: 500 9px/1 "Plus Jakarta Sans", sans-serif;
@@ -105,11 +105,11 @@
       width: min(94vw, 740px);
       padding: 5px 7px;
       border-radius: 999px;
-      background: rgba(94, 114, 96, 0.84);
+      background: rgba(94, 114, 96, 0.96);
       backdrop-filter: blur(14px) saturate(130%);
       -webkit-backdrop-filter: blur(14px) saturate(130%);
-      border: 1px solid rgba(248, 250, 246, 0.26);
-      box-shadow: 0 12px 30px rgba(36, 48, 38, 0.18);
+      border: 1px solid rgba(248, 250, 246, 0.32);
+      box-shadow: 0 12px 30px rgba(36, 48, 38, 0.24);
       opacity: 0;
       transition: transform 0.7s var(--ease-couture), opacity 0.7s var(--ease-couture);
     }
@@ -124,7 +124,7 @@
       border-radius: 999px;
       white-space: nowrap;
     }
-    .dock a:hover, .dock a.active { background: rgba(248, 250, 246, 0.2); color: var(--sage-accent); }
+    .dock a:hover, .dock a.active { background: rgba(248, 250, 246, 0.22); color: var(--sage-accent); }
 
     .curtain {
       position: fixed;
@@ -134,7 +134,7 @@
       place-items: center;
       padding: 24px;
       background:
-        radial-gradient(circle at 50% 46%, rgba(28, 36, 30, 0.06), rgba(28, 36, 30, 0.34)),
+        radial-gradient(circle at 50% 46%, rgba(28, 36, 30, 0.16), rgba(28, 36, 30, 0.48)),
         var(--cover-photo) center / cover no-repeat;
       color: #ffffff;
       clip-path: inset(0 0 0 0);
@@ -152,8 +152,8 @@
       font: 400 11px/1.5 "Plus Jakarta Sans", sans-serif;
       letter-spacing: 0.22em;
       text-transform: uppercase;
-      color: rgba(255, 250, 246, 0.9);
-      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      color: #fffaf6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
     }
     .invite-names {
       margin: 0 0 26px;
@@ -162,7 +162,7 @@
       font-weight: 400;
       line-height: 1.05;
       color: #fffaf6;
-      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+      text-shadow: 0 8px 26px rgba(0, 0, 0, 0.45);
     }
     .invite-names em {
       font-family: "Cormorant Garamond", Georgia, serif;
@@ -178,8 +178,8 @@
       gap: 7px;
       padding: 10px 20px;
       border-radius: 999px;
-      background: rgba(24, 30, 26, 0.16);
-      border: 1px solid rgba(255, 250, 246, 0.32);
+      background: rgba(24, 30, 26, 0.58);
+      border: 1px solid rgba(255, 250, 246, 0.48);
       color: #fffaf6;
       font: 500 10px/1 "Plus Jakarta Sans", sans-serif;
       letter-spacing: 0.2em;
@@ -200,30 +200,33 @@
       padding: 68px clamp(28px, 6.5vw, 108px);
       background:
         radial-gradient(circle at 76% 32%, rgba(124, 144, 126, 0.14), transparent 55%),
-        linear-gradient(165deg, rgba(249, 251, 248, 0.94) 0%, rgba(234, 238, 231, 0.95) 56%, rgba(221, 228, 217, 0.96) 100%);
+        linear-gradient(165deg, #f9fbf8 0%, #eef2ec 56%, #e3e9e0 100%);
       color: var(--ink);
+      opacity: 1;
+      transition: transform 1.15s var(--ease-couture), opacity 0.9s var(--ease-couture);
     }
+    body.unlocked .hero { transform: scale(1); opacity: 1; }
     .hero-grid { width: min(100%, 1060px); display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 48px; align-items: center; position: relative; z-index: 3; }
     .kicker { font: 500 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--sage-deep); }
-    .hero h1 { margin: 14px 0 12px; font-size: clamp(54px, 8vw, 98px); line-height: 0.96; font-weight: 300; }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(54px, 8vw, 98px); line-height: 0.96; font-weight: 300; color: var(--ink); }
     .hero h1 em { font-style: italic; color: var(--sage-deep); font-weight: 400; }
     .hero-sub { font: 400 11.5px/1.8 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
     .hero-guest { padding-left: 16px; margin: 22px 0 24px; font-size: 19px; color: var(--ink); background: linear-gradient(180deg, var(--sage), transparent) left / 1.5px 100% no-repeat; }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
     .btn-ghost {
       padding: 12px 18px;
-      border: 1px solid rgba(94, 114, 96, 0.36);
-      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(94, 114, 96, 0.45);
+      background: #ffffff;
       color: var(--sage-deep);
       font: 500 10px/1 "Plus Jakarta Sans", sans-serif;
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
     }
-    .stage-frame { position: relative; width: min(100%, 430px); margin: 0 auto; overflow: hidden; background: var(--peach-soft); box-shadow: 0 24px 56px rgba(83, 102, 86, 0.16); }
+    .stage-frame { position: relative; width: min(100%, 430px); margin: 0 auto; overflow: hidden; background: var(--peach-soft); box-shadow: 0 24px 56px rgba(83, 102, 86, 0.18); }
     .stage-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; animation: kenBurns 14s ease-in-out infinite alternate; }
 
-    .branch { position: absolute; pointer-events: none; color: rgba(94, 114, 96, 0.36); z-index: 2; }
+    .branch { position: absolute; pointer-events: none; color: rgba(94, 114, 96, 0.26); z-index: 2; }
     .branch-tl { top: -18px; left: -24px; width: clamp(150px, 26vw, 290px); transform-origin: 10% 10%; animation: swayA 9s ease-in-out infinite; }
     .branch-br { bottom: -20px; right: -24px; width: clamp(160px, 28vw, 310px); transform-origin: 90% 90%; animation: swayB 10.5s ease-in-out infinite; }
 
@@ -237,9 +240,9 @@
 
     main { position: relative; isolation: isolate; }
     section { padding: 96px clamp(28px, 6.5vw, 108px); position: relative; }
-    #invitation, #location, #rsvp, #turut-mengundang { background: rgba(244, 246, 242, 0.88); }
+    #invitation, #location, #rsvp, #turut-mengundang { background: #f4f6f2; }
     #invitation { padding-top: 112px; }
-    .wrap { width: min(100%, 1040px); margin: 0 auto; }
+    .wrap { width: min(100%, 1040px); margin: 0 auto; position: relative; z-index: 2; }
     .center { text-align: center; }
     .label { font: 500 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-deep); }
     .label::after { content: ""; display: block; width: 44px; height: 1px; margin: 14px auto 0; background: linear-gradient(90deg, transparent, var(--sage), transparent); }
@@ -250,92 +253,105 @@
 
     .sanctum {
       position: relative; margin: 34px auto 44px; max-width: 720px; padding: 28px 24px;
-      background: linear-gradient(165deg, rgba(247, 244, 236, 0.99) 0%, rgba(239, 234, 224, 0.99) 100%);
-      border: 1px solid rgba(94, 114, 96, 0.28); text-align: center;
+      background: #f5f2ea;
+      border: 1px solid rgba(94, 114, 96, 0.32); text-align: center;
     }
     .mantra-skt { font-style: italic; font-size: clamp(20px, 2.5vw, 25px); color: var(--sage-deep); margin: 0 0 12px; }
     .mantra-id { font-size: 18px; color: var(--ink); margin: 0; }
 
     .couple-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 36px; }
-    .monolith { padding: 34px 28px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.16); }
+    .monolith { padding: 34px 28px; background: #fbfcfa; border: 1px solid rgba(94, 114, 96, 0.22); }
     .monolith h3 { font-size: 31px; font-weight: 400; margin: 6px 0 8px; }
     .monolith p { margin: 0; font: 400 13px/1.7 "Plus Jakarta Sans", sans-serif; color: var(--muted); }
     .ampersand-big { font-size: 52px; font-style: italic; color: var(--sage); }
 
-    .band-dark { padding-bottom: 122px; background: linear-gradient(180deg, rgba(124, 144, 126, 0.96) 0%, rgba(94, 114, 96, 0.98) 100%); color: var(--sage-ink); }
+    .band-dark {
+      padding-bottom: 122px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Cpath d='M0 120 C45 75, 75 45, 120 0 C165 45, 195 75, 240 120 C195 165, 165 195, 120 240 C75 195, 45 165, 0 120 Z' stroke='%23f3e2d8' stroke-width='1.1' stroke-opacity='0.14'/%3E%3C/g%3E%3C/svg%3E") repeat,
+        linear-gradient(180deg, #6e8370 0%, #586c5a 100%);
+      color: var(--sage-ink);
+    }
     .band-dark .label { color: var(--sage-accent); }
     .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
-    .card-lux { padding: 32px 28px; border: 1px solid var(--sage-border); background: rgba(255, 255, 255, 0.14); }
+    .card-lux { padding: 32px 28px; border: 1px solid var(--sage-border); background: rgba(255, 255, 255, 0.16); }
     .card-lux h3 { font-size: 30px; font-weight: 400; margin: 0 0 12px; color: var(--sage-ink); }
-    .card-lux p { margin: 6px 0; font: 300 13.5px/1.8 "Plus Jakarta Sans", sans-serif; color: rgba(248, 250, 246, 0.94); }
+    .card-lux p { margin: 6px 0; font: 300 13.5px/1.8 "Plus Jakarta Sans", sans-serif; color: #f8faf6; }
     .card-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
-    .card-map-cta, .card-ics-btn { background: none; border: 0; padding: 0 0 4px; cursor: pointer; font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-accent); border-bottom: 1px solid rgba(243, 226, 216, 0.42); text-decoration: none; }
+    .card-map-cta, .card-ics-btn { background: none; border: 0; padding: 0 0 4px; cursor: pointer; font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-accent); border-bottom: 1px solid rgba(243, 226, 216, 0.55); text-decoration: none; }
 
     .timer { display: grid; grid-template-columns: repeat(4, minmax(72px, 1fr)); gap: 14px; max-width: 560px; margin: 44px auto 0; }
-    .timer > div { padding: 18px 10px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--sage-border); text-align: center; }
+    .timer > div { padding: 18px 10px; background: rgba(255, 255, 255, 0.16); border: 1px solid var(--sage-border); text-align: center; }
     .timer strong { display: block; font-size: 38px; font-weight: 300; color: var(--sage-accent); line-height: 1.05; }
-    .timer span { font: 500 10px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(248, 250, 246, 0.9); }
+    .timer span { font: 500 10px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: #f8faf6; }
 
     .maps-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 34px; }
-    .venue-box { padding: 24px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.16); }
+    .venue-box { position: relative; padding: 24px; background: #fbfcfa; border: 1px solid rgba(94, 114, 96, 0.22); }
+    .venue-box.focused { border-color: var(--sage-deep); transform: translateY(-4px); }
+    .venue-box.focused::after {
+      content: "Dipilih";
+      position: absolute; top: 16px; right: 16px; padding: 5px 10px; border-radius: 999px;
+      background: var(--sage-deep); color: var(--sage-ink);
+      font: 500 9.5px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+    }
     .venue-tag { font: 600 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 12px; }
     .map-frame-wrap { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--peach-soft); margin-bottom: 20px; }
     .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
     .venue-title { font-size: 24px; font-weight: 500; margin: 0 0 6px; text-transform: uppercase; }
     .venue-addr { font: 400 13px/1.65 "Plus Jakarta Sans", sans-serif; color: var(--muted); margin: 0 0 18px; }
 
-    .gallery-section { background: rgba(234, 238, 231, 0.94); padding-left: 0; padding-right: 0; }
+    .gallery-section { background: #eaeee7; padding-left: 0; padding-right: 0; }
     .filter-bar { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.34); background: rgba(255, 255, 255, 0.92); color: var(--ink); font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.38); background: #ffffff; color: var(--ink); font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
     .filter-btn.active { background: var(--sage-deep); color: var(--sage-ink); border-color: var(--sage-deep); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 30px; width: 100%; padding: 0 clamp(28px, 6.5vw, 108px); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 30px; width: 100%; padding: 0 clamp(28px, 6.5vw, 108px); position: relative; z-index: 2; }
     .gallery-item { margin: 0; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--peach-deep); cursor: pointer; }
     .gallery-item.hidden { display: none; }
     .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .lightbox { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 24px; background: rgba(36, 48, 38, 0.92); opacity: 0; pointer-events: none; }
+    .lightbox { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 24px; background: rgba(36, 48, 38, 0.96); opacity: 0; pointer-events: none; }
     .lightbox.open { opacity: 1; pointer-events: auto; }
     .lightbox img { max-width: min(92vw, 960px); max-height: 80svh; object-fit: contain; }
-    .lightbox-btn { position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; background: rgba(248, 250, 246, 0.18); color: #fff; font-size: 24px; cursor: pointer; }
-    .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; background: rgba(248, 250, 246, 0.16); color: #fff; font-size: 26px; cursor: pointer; }
+    .lightbox-btn { position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; background: rgba(248, 250, 246, 0.22); color: #fff; font-size: 24px; cursor: pointer; }
+    .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; background: rgba(248, 250, 246, 0.2); color: #fff; font-size: 26px; cursor: pointer; }
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
     .lightbox-caption { margin-top: 12px; text-align: center; font: 400 12px/1.5 "Plus Jakarta Sans", sans-serif; color: var(--sage-ink); }
 
     .split-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 34px; }
-    .panel-card { padding: 30px 26px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.18); }
+    .panel-card { padding: 30px 26px; background: #fbfcfa; border: 1px solid rgba(94, 114, 96, 0.22); }
     .panel-card h3 { margin: 0 0 14px; font: 600 12px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-deep); }
-    .field { width: 100%; padding: 11px 13px; margin-bottom: 12px; border: 1px solid rgba(94, 114, 96, 0.26); background: #fff; color: var(--ink); font: 400 13px/1.4 "Plus Jakarta Sans", sans-serif; }
+    .field { width: 100%; padding: 11px 13px; margin-bottom: 12px; border: 1px solid rgba(94, 114, 96, 0.32); background: #fff; color: var(--ink); font: 400 13px/1.4 "Plus Jakarta Sans", sans-serif; }
     .wish-feed { margin-top: 18px; display: grid; gap: 10px; max-height: 260px; overflow-y: auto; }
-    .wish-item { padding: 12px 14px; background: rgba(255, 255, 255, 0.88); border-left: 2px solid var(--sage); }
+    .wish-item { padding: 12px 14px; background: #f4f6f2; border-left: 2px solid var(--sage); }
     .wish-item strong { display: block; font: 600 12px "Plus Jakarta Sans", sans-serif; color: var(--ink); }
     .wish-item span { font: 400 10.5px "Plus Jakarta Sans", sans-serif; color: var(--sage-deep); }
     .wish-item p { margin: 6px 0 0; font-size: 16px; }
-    .account-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(94, 114, 96, 0.14); }
+    .account-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(94, 114, 96, 0.16); }
     .account-row:last-child { border-bottom: none; }
 
     .dress-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .swatch { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.22); background: rgba(255, 255, 255, 0.85); font: 500 10.5px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); }
-    .swatch i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.12); }
+    .swatch { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.26); background: #f4f6f2; font: 500 10.5px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); }
+    .swatch i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.16); }
 
     .witness-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 38px; }
-    .witness-col { padding: 34px 28px; background: linear-gradient(165deg, rgba(247, 244, 236, 0.99) 0%, rgba(239, 234, 224, 0.99) 100%); border: 1px solid rgba(94, 114, 96, 0.3); }
+    .witness-col { padding: 34px 28px; background: #f5f2ea; border: 1px solid rgba(94, 114, 96, 0.32); }
     .witness-col h3 { margin: 0 0 18px; font: 600 12px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: #465848; }
     .witness-list { list-style: none; margin: 0; padding: 0; }
-    .witness-list li { padding: 10px 0; font-size: 19px; color: #1f2a21; border-bottom: 1px solid rgba(94, 114, 96, 0.22); }
+    .witness-list li { padding: 10px 0; font-size: 19px; color: #1f2a21; border-bottom: 1px solid rgba(94, 114, 96, 0.24); }
     .witness-list li:last-child { border-bottom: none; }
 
     .toast {
       position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(12px);
       z-index: 200; padding: 10px 18px; border-radius: 999px;
-      background: rgba(36, 48, 38, 0.92); color: #fffaf6;
+      background: #243026; color: #fffaf6;
       font: 500 11px/1 "Plus Jakarta Sans", sans-serif;
       opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer { padding: 86px clamp(28px, 6.5vw, 108px) 124px; text-align: center; background: var(--sage-deep); color: var(--sage-ink); }
-    .tiny { margin-top: 14px; font: 400 10.5px/1.9 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.2em; color: rgba(248, 250, 246, 0.78); }
+    footer { padding: 86px clamp(28px, 6.5vw, 108px) 124px; text-align: center; background: var(--sage-deep); color: var(--sage-ink); position: relative; z-index: 2; }
+    .tiny { margin-top: 14px; font: 400 10.5px/1.9 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.2em; color: #f8faf6; }
 
     @media (max-width: 860px) {
       .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 28px; }
@@ -388,7 +404,7 @@
         <div class="hero-guest" id="heroGuest">Kepada Yth. Bapak/Ibu/Saudara/i</div>
         <div class="hero-actions">
           <a class="btn-gold" href="#invitation">Jelajahi Undangan</a>
-          <button class="btn-ghost" id="copyInviteBtn" type="button">Salin Link Tamu</button>
+          <button class="btn-ghost" id="copyInviteBtn" type="button" hidden style="display:none;">Salin Link Tamu</button>
         </div>
       </div>
       <div class="stage-frame">
@@ -440,7 +456,7 @@
             <p>Jumat, 08 Januari 2027 · 08.00 – Selesai</p>
             <p>Jl. Kinibalu, Komp. Pura No.11</p>
             <div class="card-actions">
-              <a class="card-map-cta" href="#map-adat">Ke Lokasi Maps Adat →</a>
+              <a class="card-map-cta" href="#location" data-map-target="map-adat">Ke Lokasi Maps Adat →</a>
               <button class="card-ics-btn" type="button" data-ics="adat">+ Kalender Adat</button>
             </div>
           </div>
@@ -450,7 +466,7 @@
             <p>Sabtu, 09 Januari 2027 · 11.00 – 15.00 WIB</p>
             <p>Jl. Kinibalu, Aula Pura Pitamaha</p>
             <div class="card-actions">
-              <a class="card-map-cta" href="#map-resepsi">Ke Lokasi Maps Resepsi →</a>
+              <a class="card-map-cta" href="#location" data-map-target="map-resepsi">Ke Lokasi Maps Resepsi →</a>
               <button class="card-ics-btn" type="button" data-ics="resepsi">+ Kalender Resepsi</button>
             </div>
           </div>
@@ -487,7 +503,7 @@
             </div>
             <h3 class="venue-title">Aula Pura Pitamaha</h3>
             <p class="venue-addr">Plus Code QWV7+73Q, Palangka, Kec. Jekan Raya, Kota Palangka Raya</p>
-            <a class="btn-gold" href="https://maps.google.com/?q=QWV7%2B73Q%2C+Palangka%2C+Jekan+Raya%2C+Palangka+Raya" target="_blank" rel="noopener">Buka Google Maps</a>
+            <a class="btn-gold" href="https://maps.google.com/?q=QWV7%2B73Q+Palangka+Raya" target="_blank" rel="noopener">Buka Google Maps</a>
           </article>
         </div>
       </div>
@@ -663,50 +679,47 @@
         }
       };
 
-      // Sistem awal: baca ?to= langsung, tanpa dobel Yth.
       const params = new URLSearchParams(location.search);
-      const rawTo = (params.get("to") || "").trim();
-      const guestLabel = rawTo
-        ? (/^(kepada\s+)?yth\.?\b/i.test(rawTo) ? rawTo : `Yth. ${rawTo}`)
-        : "Kepada Yth. Bapak/Ibu/Saudara/i";
-
+      const guestParam = (params.get("to") || "").trim();
+      const guestLabel = guestParam ? `Kepada Yth. ${guestParam}` : "Kepada Yth. Bapak/Ibu/Saudara/i";
       document.getElementById("curtainGuest").textContent = guestLabel;
       document.getElementById("heroGuest").textContent = guestLabel;
+      if (guestParam) document.getElementById("guestName").value = guestParam;
 
-      const cleanGuest = rawTo.replace(/^(kepada\s+)?yth\.?\s*/i, "").trim();
-      if (cleanGuest) {
-        document.getElementById("guestName").value = cleanGuest;
-      }
-
-      // Tombol Salin Link Tamu hanya muncul untuk admin (?admin=1 atau #host)
-      const isAdmin = params.get("admin") === "1" || location.hash === "#host";
+      // Mode admin hanya lewat #Nakev
+      const isAdmin = location.hash === "#Nakev";
       const copyInviteBtn = document.getElementById("copyInviteBtn");
-      if (copyInviteBtn && !isAdmin) {
-        copyInviteBtn.style.display = "none";
+      if (copyInviteBtn) {
+        if (isAdmin) {
+          copyInviteBtn.hidden = false;
+          copyInviteBtn.style.display = "";
+        } else {
+          copyInviteBtn.remove();
+        }
       }
 
       copyInviteBtn?.addEventListener("click", async () => {
-        const input = prompt("Masukkan nama tamu (contoh: Krisna & Keluarga):", cleanGuest || "Krisna & Keluarga");
+        const input = prompt("Masukkan nama tamu undangan:", guestParam || "Keluarga Besar");
         if (input === null) return;
-        const nama = input.trim();
-        if (!nama) return showToast("Nama tamu kosong");
-        const formatted = /^(kepada\s+)?yth\.?\b/i.test(nama) ? nama : `Yth. ${nama}`;
+        const clean = input.trim();
+        if (!clean) return showToast("Nama tamu kosong");
         const url = new URL(location.href);
-        url.searchParams.set("to", formatted);
+        url.hash = "";
+        url.searchParams.delete("admin");
+        url.searchParams.set("to", clean);
         await copyText(url.toString());
-        showToast(`Link "${formatted}" disalin`);
+        showToast(`Link tamu "${clean}" disalin`);
       });
 
-      // Curtain & dock
       const curtain = document.getElementById("curtain");
       const dock = document.getElementById("dock");
       document.getElementById("enterBtn")?.addEventListener("click", () => {
         curtain.classList.add("open");
         document.body.classList.remove("locked");
+        document.body.classList.add("unlocked");
         dock.classList.add("show");
       });
 
-      // Audio
       let audioCtx = null, chimeTimer = null, audioOn = false;
       const audioBtn = document.getElementById("audioBtn");
       audioBtn?.addEventListener("click", async () => {
@@ -729,14 +742,28 @@
           play();
           chimeTimer = setInterval(play, 3600);
           audioBtn.textContent = "♪ Musik: On";
+          audioBtn.setAttribute("aria-pressed", "true");
         } else {
           clearInterval(chimeTimer);
           audioOn = false;
           audioBtn.textContent = "♪ Musik: Off";
+          audioBtn.setAttribute("aria-pressed", "false");
         }
       });
 
-      // ICS
+      document.querySelectorAll("[data-map-target]").forEach((el) => {
+        el.addEventListener("click", (e) => {
+          const box = document.getElementById(el.getAttribute("data-map-target"));
+          const section = document.getElementById("location");
+          if (!box || !section) return;
+          e.preventDefault();
+          document.querySelectorAll(".venue-box").forEach((v) => v.classList.remove("focused"));
+          box.classList.add("focused");
+          (window.innerWidth <= 860 ? box : section).scrollIntoView({ behavior: "smooth", block: "start" });
+          setTimeout(() => box.classList.remove("focused"), 2600);
+        });
+      });
+
       document.querySelectorAll("[data-ics]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const isAdat = btn.getAttribute("data-ics") === "adat";
@@ -755,7 +782,6 @@
         });
       });
 
-      // Gallery filter & lightbox
       const items = Array.from(document.querySelectorAll(".gallery-item"));
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
@@ -785,7 +811,6 @@
       document.getElementById("lightboxPrev")?.addEventListener("click", () => openBox(idx - 1));
       document.getElementById("lightboxNext")?.addEventListener("click", () => openBox(idx + 1));
 
-      // RSVP lokal (tanpa Apps Script / fetch eksternal)
       const STORAGE_KEY = "pawiwahan_nk_wishes_v1";
       const wishFeed = document.getElementById("wishFeed");
       const loadWishes = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
@@ -808,7 +833,7 @@
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
         renderWishes();
         e.target.reset();
-        if (cleanGuest) document.getElementById("guestName").value = cleanGuest;
+        if (guestParam) document.getElementById("guestName").value = guestParam;
         showToast("Ucapan tersimpan");
       });
 
@@ -835,10 +860,16 @@
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal, .witness-col").forEach((el) => io.observe(el));
 
+      const navLinks = Array.from(document.querySelectorAll(".dock a"));
+      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
       window.addEventListener("scroll", () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         document.documentElement.style.setProperty("--scroll", (window.scrollY / max).toFixed(4));
         if (window.scrollY > 240) dock.classList.add("show");
+        const pos = window.scrollY + window.innerHeight * 0.35;
+        let currentId = sections[0]?.id;
+        sections.forEach((sec) => { if (sec.offsetTop <= pos) currentId = sec.id; });
+        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
       }, { passive: true });
     });
   </script>
