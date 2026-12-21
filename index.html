@@ -19,7 +19,7 @@
       --muted: #786963;
       --rosegold: #c68b7a;
       --rosegold-deep: #a56b5b;
-      --hairline: rgba(198, 139, 122, 0.28);
+      --hairline: rgba(165, 107, 91, 0.28);
       --ease-couture: cubic-bezier(0.16, 1, 0.3, 1);
       --scroll: 0;
       --mx: 0px;
@@ -58,7 +58,7 @@
       background: linear-gradient(90deg, var(--rosegold-deep), #ecc4b6, var(--rosegold));
     }
 
-    /* Floating glass nav */
+    /* Floating translucent nav */
     .dock {
       position: fixed;
       bottom: 18px;
@@ -66,12 +66,17 @@
       transform: translateX(-50%) translateY(110px);
       z-index: 80;
       display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
       gap: 4px;
-      padding: 7px 10px;
-      border-radius: 999px;
-      background: rgba(24, 20, 19, 0.86);
-      backdrop-filter: blur(14px);
-      box-shadow: 0 18px 40px rgba(43, 35, 33, 0.22);
+      width: min(94vw, 680px);
+      padding: 8px 10px;
+      border-radius: 2px;
+      background: rgba(253, 247, 244, 0.56);
+      backdrop-filter: blur(16px) saturate(135%);
+      -webkit-backdrop-filter: blur(16px) saturate(135%);
+      border: 1px solid rgba(165, 107, 91, 0.28);
+      box-shadow: 0 14px 36px rgba(43, 35, 33, 0.12);
       opacity: 0;
       transition: transform 0.7s var(--ease-couture), opacity 0.7s var(--ease-couture);
     }
@@ -80,115 +85,199 @@
       opacity: 1;
     }
     .dock a {
-      color: #f7eae4;
+      color: var(--ink);
       text-decoration: none;
-      font: 500 9.5px/1 "Plus Jakarta Sans", sans-serif;
-      letter-spacing: 0.15em;
+      font: 600 11.5px/1 "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      padding: 9px 11px;
-      border-radius: 999px;
-      transition: background 0.3s, color 0.3s;
+      padding: 12px 14px;
+      border-radius: 0;
+      transition: background 0.25s, color 0.25s;
       white-space: nowrap;
     }
-    .dock a:hover { background: rgba(198, 139, 122, 0.26); color: #fff; }
+    .dock a:hover {
+      background: rgba(165, 107, 91, 0.16);
+      color: var(--rosegold-deep);
+    }
 
-    /* Curtain intro — putih soft peach */
+    /* Curtain — Minimalis Frameless Polaroid */
     .curtain {
       position: fixed;
       inset: 0;
       z-index: 120;
       display: grid;
       place-items: center;
-      background: radial-gradient(circle at 50% 42%, #ffffff 0%, var(--peach-soft) 74%);
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 28%, rgba(255, 255, 255, 0.94), transparent 64%),
+        linear-gradient(175deg, #fffdfb 0%, var(--peach-soft) 62%, var(--peach-deep) 100%);
       color: var(--ink);
-      clip-path: inset(0 0 0 0);
-      transition: clip-path 1.2s var(--ease-couture) 0.18s,
-                  opacity 0.9s var(--ease-couture) 0.18s;
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.85s var(--ease-couture), visibility 0.85s var(--ease-couture);
     }
     .curtain.open {
-      clip-path: inset(0 0 100% 0);
+      opacity: 0;
+      visibility: hidden;
       pointer-events: none;
     }
-    .curtain-inner {
+
+    .polaroid-veil {
       position: relative;
       z-index: 2;
+      width: min(92vw, 390px);
+      background: rgba(255, 253, 251, 0.92);
+      padding: 14px 14px 28px;
+      box-shadow: 0 28px 70px rgba(43, 35, 33, 0.12);
       text-align: center;
-      padding: 28px;
-      max-width: 520px;
-      transition: opacity 0.45s var(--ease-couture), transform 0.55s var(--ease-couture);
+      transition: transform 0.9s var(--ease-couture), opacity 0.6s var(--ease-couture);
     }
-    .curtain.open .curtain-inner {
+    .curtain.open .polaroid-veil {
+      transform: translateY(-28px) scale(0.975);
       opacity: 0;
-      transform: translateY(-16px);
     }
-    .curtain-monogram {
-      width: 84px; height: 84px;
-      margin: 0 auto 22px;
-      border-radius: 50%;
-      background: #ffffff;
-      box-shadow: 0 14px 34px rgba(165, 107, 91, 0.14);
-      display: grid; place-items: center;
-      font-size: 28px; font-style: italic; color: var(--rosegold-deep);
-      position: relative;
+    .polaroid-photo {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--peach-soft);
     }
-    .curtain-monogram::after {
-      content: "";
-      position: absolute; inset: -7px;
-      border-radius: 50%;
-      border: 1px dashed rgba(165, 107, 91, 0.35);
-      animation: spinSlow 24s linear infinite;
+    .polaroid-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      animation: kenBurns 15s ease-in-out infinite alternate;
+    }
+    .polaroid-caption {
+      padding: 22px 12px 4px;
+    }
+    .polaroid-kicker {
+      font: 500 9.5px/1 "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .polaroid-title {
+      margin: 0;
+      font-size: clamp(36px, 7vw, 48px);
+      font-weight: 300;
+      line-height: 1.02;
+      color: var(--ink);
+    }
+    .polaroid-title em {
+      font-style: italic;
+      color: var(--rosegold-deep);
+    }
+    .polaroid-date {
+      margin: 10px 0 20px;
+      font: 400 10.5px/1.6 "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
     }
 
-    /* Scene pepohonan, ranting, burung & kelopak di .curtain */
+    /* Tombol Buka Undangan — kotak frame kecil tembus pandang */
+    .curtain-btn-glass {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(255, 255, 255, 0.28);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(165, 107, 91, 0.42);
+      border-radius: 0;
+      color: var(--ink);
+      font: 500 10px/1 "Plus Jakarta Sans", sans-serif;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.3s var(--ease-couture), color 0.3s var(--ease-couture), border-color 0.3s var(--ease-couture);
+    }
+    .curtain-btn-glass:hover {
+      background: rgba(165, 107, 91, 0.16);
+      border-color: var(--rosegold-deep);
+      color: var(--rosegold-deep);
+    }
+
+    /* Scene pepohonan, ranting, burung realistis & kelopak di .curtain */
     .curtain-scene {
       position: absolute;
       inset: 0;
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-      transition: opacity 0.55s var(--ease-couture);
+      transition: opacity 0.6s var(--ease-couture);
     }
     .curtain-trees {
       position: absolute;
       inset: auto 0 0 0;
       width: 100%;
-      height: min(42svh, 300px);
-      color: rgba(165, 107, 91, 0.24);
-      animation: treeBreathe 8s ease-in-out infinite alternate;
-      transition: opacity 0.55s var(--ease-couture), transform 0.65s var(--ease-couture);
+      height: min(36svh, 260px);
+      color: rgba(165, 107, 91, 0.18);
+      animation: treeBreathe 8.5s ease-in-out infinite alternate;
+      transition: opacity 0.6s var(--ease-couture), transform 0.75s var(--ease-couture);
     }
     .curtain-branch-l {
       position: absolute;
-      top: -10px; left: -16px;
-      width: clamp(160px, 34vw, 300px);
+      top: -12px; left: -18px;
+      width: clamp(160px, 34vw, 310px);
       transform-origin: 8% 8%;
-      color: rgba(165, 107, 91, 0.34);
-      animation: swayA 8.5s ease-in-out infinite;
-      transition: opacity 0.55s var(--ease-couture), transform 0.65s var(--ease-couture);
+      color: rgba(165, 107, 91, 0.32);
+      animation: swayA 9s ease-in-out infinite;
+      transition: opacity 0.6s var(--ease-couture), transform 0.75s var(--ease-couture);
     }
     .curtain-branch-r {
       position: absolute;
-      top: 6%; right: -18px;
-      width: clamp(150px, 32vw, 280px);
+      top: 5%; right: -18px;
+      width: clamp(150px, 32vw, 290px);
       transform-origin: 92% 12%;
-      color: rgba(165, 107, 91, 0.3);
-      animation: swayB 9.5s ease-in-out infinite;
-      transition: opacity 0.55s var(--ease-couture), transform 0.65s var(--ease-couture);
+      color: rgba(165, 107, 91, 0.28);
+      animation: swayB 10s ease-in-out infinite;
+      transition: opacity 0.6s var(--ease-couture), transform 0.75s var(--ease-couture);
     }
-    .bird-flock {
+
+    /* Burung realistis (sayap berartikulasi + ekor + jalur melayang) */
+    .realistic-bird {
       position: absolute;
-      top: 19%; left: -18%;
-      width: min(320px, 68vw);
-      color: var(--rosegold-deep);
-      opacity: 0.55;
-      animation: birdGlide 14s var(--ease-couture) infinite;
-      transition: opacity 0.55s var(--ease-couture), transform 0.65s var(--ease-couture);
+      color: rgba(120, 74, 62, 0.68);
+      filter: drop-shadow(0 2px 6px rgba(43, 35, 33, 0.08));
+      transition: opacity 0.6s var(--ease-couture), transform 0.75s var(--ease-couture);
     }
-    .bird-wing {
+    .bird-1 {
+      width: 68px;
+      top: 16%;
+      left: -12%;
+      animation: flightPathA 15s linear infinite;
+    }
+    .bird-2 {
+      width: 52px;
+      top: 23%;
+      left: -18%;
+      opacity: 0.78;
+      animation: flightPathB 18s linear -5s infinite;
+    }
+    .bird-3 {
+      width: 42px;
+      top: 13%;
+      left: -15%;
+      opacity: 0.65;
+      animation: flightPathC 21s linear -11s infinite;
+    }
+    .wing-left {
       transform-box: fill-box;
-      transform-origin: center;
-      animation: wingFlap 1.2s ease-in-out infinite alternate;
+      transform-origin: 92% 65%;
+      animation: realisticFlapL 0.62s ease-in-out infinite;
     }
+    .wing-right {
+      transform-box: fill-box;
+      transform-origin: 8% 65%;
+      animation: realisticFlapR 0.62s ease-in-out infinite;
+    }
+    .bird-2 .wing-left, .bird-2 .wing-right { animation-duration: 0.54s; }
+    .bird-3 .wing-left, .bird-3 .wing-right { animation-duration: 0.48s; }
 
     .curtain-petals {
       position: absolute;
@@ -196,7 +285,7 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 1;
-      transition: opacity 0.55s var(--ease-couture);
+      transition: opacity 0.6s var(--ease-couture);
     }
     .curtain-petal {
       position: absolute;
@@ -204,16 +293,16 @@
       border-radius: 100% 0 100% 0;
       opacity: 0;
       animation: curtainPetalFall linear infinite;
-      transition: opacity 0.55s var(--ease-couture), transform 0.65s var(--ease-couture);
+      transition: opacity 0.6s var(--ease-couture), transform 0.75s var(--ease-couture);
     }
     .curtain-petal.petal {
       width: 9px; height: 13px;
-      background: linear-gradient(135deg, rgba(214, 152, 134, 0.55), rgba(255, 244, 239, 0.25));
+      background: linear-gradient(135deg, rgba(214, 152, 134, 0.52), rgba(255, 244, 239, 0.22));
     }
     .curtain-petal.leaf {
       width: 7px; height: 16px;
       border-radius: 0 100% 0 100%;
-      background: linear-gradient(160deg, rgba(165, 107, 91, 0.42), rgba(236, 196, 182, 0.16));
+      background: linear-gradient(160deg, rgba(165, 107, 91, 0.38), rgba(236, 196, 182, 0.14));
     }
     .curtain-petal:nth-child(1) { left: 10%; animation-duration: 9.5s; animation-delay: 0s; }
     .curtain-petal:nth-child(2) { left: 24%; animation-duration: 11.5s; animation-delay: -3.2s; }
@@ -223,57 +312,61 @@
     .curtain-petal:nth-child(6) { left: 84%; animation-duration: 11.8s; animation-delay: -7.8s; }
     .curtain-petal:nth-child(7) { left: 93%; animation-duration: 10.8s; animation-delay: -1.4s; }
 
-    /* Fade-out halus saat tombol Masuk Undangan diklik */
     .curtain.open .curtain-scene,
     .curtain.open .curtain-petals { opacity: 0; }
     .curtain.open .curtain-petal,
     .curtain.open .curtain-branch-l,
     .curtain.open .curtain-branch-r,
     .curtain.open .curtain-trees,
-    .curtain.open .bird-flock {
+    .curtain.open .realistic-bird,
+    .curtain.open .wing-left,
+    .curtain.open .wing-right {
       animation-play-state: paused;
     }
-    .curtain.open .curtain-branch-l {
-      opacity: 0;
-      transform: translate3d(-24px, -18px, 0) rotate(-6deg);
-    }
-    .curtain.open .curtain-branch-r {
-      opacity: 0;
-      transform: translate3d(24px, -18px, 0) rotate(6deg);
-    }
-    .curtain.open .curtain-trees {
-      opacity: 0;
-      transform: translate3d(0, 26px, 0);
-    }
-    .curtain.open .bird-flock {
-      opacity: 0;
-      transform: translate3d(48px, -24px, 0);
-    }
-    .curtain.open .curtain-petal {
-      opacity: 0 !important;
-      transform: translate3d(0, 18px, 0) scale(0.92);
-    }
+    .curtain.open .curtain-branch-l { opacity: 0; transform: translate3d(-26px, -20px, 0) rotate(-6deg); }
+    .curtain.open .curtain-branch-r { opacity: 0; transform: translate3d(26px, -20px, 0) rotate(6deg); }
+    .curtain.open .curtain-trees { opacity: 0; transform: translate3d(0, 28px, 0); }
+    .curtain.open .realistic-bird { opacity: 0; }
+    .curtain.open .curtain-petal { opacity: 0 !important; transform: translate3d(0, 18px, 0) scale(0.92); }
 
-    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    @keyframes realisticFlapL {
+      0%, 100% { transform: rotate(28deg) scaleY(0.72); }
+      50%      { transform: rotate(-34deg) scaleY(1.08); }
+    }
+    @keyframes realisticFlapR {
+      0%, 100% { transform: rotate(-28deg) scaleY(0.72); }
+      50%      { transform: rotate(34deg) scaleY(1.08); }
+    }
+    @keyframes flightPathA {
+      0%   { transform: translate3d(-12vw, 12px, 0) rotate(-5deg); opacity: 0; }
+      10%  { opacity: 0.72; }
+      50%  { transform: translate3d(54vw, -18px, 0) rotate(2deg); }
+      90%  { opacity: 0.65; }
+      100% { transform: translate3d(118vw, -8px, 0) rotate(-3deg); opacity: 0; }
+    }
+    @keyframes flightPathB {
+      0%   { transform: translate3d(-10vw, 24px, 0) rotate(-4deg); opacity: 0; }
+      12%  { opacity: 0.62; }
+      55%  { transform: translate3d(58vw, -10px, 0) rotate(3deg); }
+      90%  { opacity: 0.55; }
+      100% { transform: translate3d(120vw, -22px, 0) rotate(-4deg); opacity: 0; }
+    }
+    @keyframes flightPathC {
+      0%   { transform: translate3d(-14vw, 6px, 0) rotate(-6deg); opacity: 0; }
+      14%  { opacity: 0.52; }
+      50%  { transform: translate3d(52vw, -24px, 0) rotate(1deg); }
+      90%  { opacity: 0.45; }
+      100% { transform: translate3d(116vw, -14px, 0) rotate(-2deg); opacity: 0; }
+    }
     @keyframes treeBreathe {
       0%   { transform: translateY(4px) scale(1); }
       100% { transform: translateY(-3px) scale(1.02); }
     }
-    @keyframes birdGlide {
-      0%   { transform: translate3d(-10vw, 18px, 0); opacity: 0; }
-      18%  { opacity: 0.65; }
-      82%  { opacity: 0.55; }
-      100% { transform: translate3d(118vw, -22px, 0); opacity: 0; }
-    }
-    @keyframes wingFlap {
-      0%   { transform: scaleY(0.55); }
-      100% { transform: scaleY(1.15); }
-    }
     @keyframes curtainPetalFall {
       0%   { transform: translate3d(0, -16px, 0) rotate(0deg); opacity: 0; }
-      12%  { opacity: 0.72; }
+      12%  { opacity: 0.68; }
       50%  { transform: translate3d(18px, 50svh, 0) rotate(135deg); }
-      85%  { opacity: 0.45; }
+      85%  { opacity: 0.42; }
       100% { transform: translate3d(-26px, 108svh, 0) rotate(270deg); opacity: 0; }
     }
     @keyframes swayA {
@@ -299,7 +392,7 @@
       58%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
 
-    /* Soft Peach Hero — bersih tanpa overlay gelap */
+    /* Soft Peach Hero */
     .hero {
       min-height: 100svh;
       position: relative;
@@ -351,12 +444,11 @@
       background: linear-gradient(180deg, var(--rosegold), transparent) left / 1.5px 100% no-repeat;
     }
 
-    /* Editorial frame baru: persegi lembut tanpa kubah & tanpa teks frame */
     .stage-frame {
       position: relative;
       width: min(100%, 430px);
       margin: 0 auto;
-      border-radius: 18px;
+      border-radius: 0;
       overflow: hidden;
       background: var(--peach-soft);
       box-shadow: 0 24px 56px rgba(165, 107, 91, 0.14);
@@ -369,7 +461,6 @@
       animation: kenBurns 14s ease-in-out infinite alternate;
     }
 
-    /* Botanical SVG layers */
     .branch {
       position: absolute;
       pointer-events: none;
@@ -405,7 +496,6 @@
     .leaf:nth-child(4) { left: 76%; animation-duration: 16s; animation-delay: -3s; transform: scale(0.75); }
     .leaf:nth-child(5) { left: 91%; animation-duration: 14s; animation-delay: -7s; transform: scale(0.95); }
 
-    /* Buttons */
     .btn-gold {
       position: relative;
       overflow: hidden;
@@ -413,7 +503,7 @@
       align-items: center;
       gap: 10px;
       padding: 13px 28px;
-      border-radius: 999px;
+      border-radius: 0;
       color: #fffdfb;
       background: linear-gradient(135deg, var(--rosegold), var(--rosegold-deep));
       text-decoration: none;
@@ -436,7 +526,6 @@
       box-shadow: 0 16px 32px rgba(165, 107, 91, 0.3);
     }
 
-    /* Editorial Sections */
     section { padding: 100px 22px; position: relative; }
     .wrap { width: min(100%, 1040px); margin: 0 auto; }
     .center { text-align: center; }
@@ -472,7 +561,7 @@
       max-width: 720px;
       padding: 28px 20px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.65), rgba(248, 236, 230, 0.45));
-      border-radius: 20px;
+      border-radius: 0;
       text-align: center;
     }
     .mantra-skt {
@@ -493,7 +582,7 @@
     .monolith {
       padding: 34px 28px;
       background: #ffffff;
-      border-radius: 20px;
+      border-radius: 0;
       box-shadow: 0 16px 40px rgba(165, 107, 91, 0.08);
       transition: transform 0.6s var(--ease-couture), box-shadow 0.6s var(--ease-couture);
     }
@@ -515,7 +604,7 @@
     }
     .card-lux {
       padding: 34px 30px;
-      border-radius: 20px;
+      border-radius: 0;
       background: rgba(255, 255, 255, 0.04);
       transition: transform 0.55s var(--ease-couture), background 0.55s var(--ease-couture);
     }
@@ -532,7 +621,7 @@
     }
     .timer > div {
       padding: 18px 10px;
-      border-radius: 16px;
+      border-radius: 0;
       background: rgba(236, 196, 182, 0.08);
       text-align: center;
     }
@@ -543,7 +632,7 @@
       max-width: 840px;
       margin: 34px auto 0;
       padding: 24px;
-      border-radius: 24px;
+      border-radius: 0;
       background: #ffffff;
       box-shadow: 0 22px 54px rgba(165, 107, 91, 0.11);
     }
@@ -551,7 +640,7 @@
       position: relative;
       width: 100%;
       aspect-ratio: 16 / 9;
-      border-radius: 16px;
+      border-radius: 0;
       overflow: hidden;
       background: var(--peach-soft);
       margin-bottom: 22px;
@@ -566,7 +655,6 @@
       text-align: left;
     }
 
-    /* Minimalist Frameless Responsive Gallery */
     .gallery-section {
       background: var(--peach-soft);
       padding-left: 0;
@@ -610,7 +698,6 @@
     }
     .gallery-empty span { font-size: 15px; }
 
-    /* Lightbox galeri */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -624,60 +711,35 @@
       pointer-events: none;
       transition: opacity 0.35s var(--ease-couture);
     }
-    .lightbox.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
+    .lightbox.open { opacity: 1; pointer-events: auto; }
     .lightbox img {
       max-width: min(92vw, 960px);
       max-height: 82svh;
       object-fit: contain;
-      border-radius: 12px;
+      border-radius: 0;
       box-shadow: 0 28px 70px rgba(0, 0, 0, 0.45);
       transform: scale(0.96);
       transition: transform 0.4s var(--ease-couture);
     }
     .lightbox.open img { transform: scale(1); }
     .lightbox-btn {
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      width: 44px;
-      height: 44px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(253, 247, 244, 0.16);
-      color: #fdf7f4;
-      font-size: 24px;
-      line-height: 1;
-      cursor: pointer;
-      transition: background 0.25s;
+      position: fixed; top: 20px; right: 20px;
+      width: 44px; height: 44px; border: 0; border-radius: 0;
+      background: rgba(253, 247, 244, 0.16); color: #fdf7f4;
+      font-size: 24px; line-height: 1; cursor: pointer;
     }
-    .lightbox-btn:hover { background: rgba(198, 139, 122, 0.45); }
     .lightbox-nav {
-      position: fixed;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 46px;
-      height: 46px;
-      border: 0;
-      border-radius: 999px;
-      background: rgba(253, 247, 244, 0.14);
-      color: #fdf7f4;
-      font-size: 26px;
-      line-height: 1;
-      cursor: pointer;
-      transition: background 0.25s;
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 46px; height: 46px; border: 0; border-radius: 0;
+      background: rgba(253, 247, 244, 0.14); color: #fdf7f4;
+      font-size: 26px; line-height: 1; cursor: pointer;
     }
-    .lightbox-nav:hover { background: rgba(198, 139, 122, 0.45); }
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
     .lightbox-caption {
-      margin-top: 14px;
-      text-align: center;
+      margin-top: 14px; text-align: center;
       font: 400 12px/1.5 "Plus Jakarta Sans", sans-serif;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
+      letter-spacing: 0.16em; text-transform: uppercase;
       color: rgba(253, 247, 244, 0.78);
     }
 
@@ -689,7 +751,7 @@
     }
     .witness-col {
       padding: 34px 28px;
-      border-radius: 20px;
+      border-radius: 0;
       background: #ffffff;
       box-shadow: 0 16px 40px rgba(165, 107, 91, 0.07);
     }
@@ -714,7 +776,7 @@
     .witness-list li:last-child { border-bottom: none; }
 
     footer {
-      padding: 86px 22px 110px;
+      padding: 86px 22px 124px;
       text-align: center;
       background: var(--obsidian);
       color: #fdf7f4;
@@ -731,7 +793,8 @@
       .hero-guest { background: none; padding-left: 0; }
       .couple-grid, .cards-2, .witness-grid { grid-template-columns: 1fr; }
       .ampersand-big { text-align: center; }
-      .dock a { padding: 8px 8px; font-size: 8.5px; letter-spacing: 0.1em; }
+      .dock { gap: 2px; padding: 6px; }
+      .dock a { padding: 11px 9px; font-size: 10px; letter-spacing: 0.11em; }
     }
     @media (max-width: 560px) {
       .gallery-grid { grid-template-columns: 1fr; gap: 4px; }
@@ -746,7 +809,7 @@
 <body class="locked">
   <div class="rail" aria-hidden="true"></div>
 
-  <!-- Curtain Intro dengan pepohonan, ranting, burung & kelopak jatuh -->
+  <!-- Curtain Minimalis Frameless Polaroid + Burung Realistis -->
   <div class="curtain" id="curtain">
     <div class="curtain-scene" aria-hidden="true">
       <svg class="curtain-branch-l" viewBox="0 0 280 200" fill="none">
@@ -761,10 +824,26 @@
         <ellipse cx="122" cy="96" rx="13" ry="4.5" transform="rotate(-26 122 96)" fill="currentColor" fill-opacity="0.25"/>
       </svg>
 
-      <svg class="bird-flock" viewBox="0 0 320 90" fill="none">
-        <path class="bird-wing" d="M24 46 Q38 30 52 46 Q66 30 80 46" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        <path class="bird-wing" d="M118 28 Q129 17 140 28 Q151 17 162 28" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
-        <path class="bird-wing" d="M204 58 Q213 49 222 58 Q231 49 240 58" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <!-- Burung 1 -->
+      <svg class="realistic-bird bird-1" viewBox="0 0 140 64" fill="currentColor">
+        <path d="M74 34 Q96 31 118 35 L132 38 L116 40 Q94 42 72 40 Z"/>
+        <path d="M74 35 L54 32 L58 37 L53 41 L73 40 Z"/>
+        <path class="wing-left" d="M78 34 Q60 10 34 8 Q54 22 68 36 Z"/>
+        <path class="wing-right" d="M84 36 Q98 20 112 22 Q98 30 89 38 Z"/>
+      </svg>
+      <!-- Burung 2 -->
+      <svg class="realistic-bird bird-2" viewBox="0 0 140 64" fill="currentColor">
+        <path d="M74 34 Q96 31 118 35 L132 38 L116 40 Q94 42 72 40 Z"/>
+        <path d="M74 35 L54 32 L58 37 L53 41 L73 40 Z"/>
+        <path class="wing-left" d="M78 34 Q60 10 34 8 Q54 22 68 36 Z"/>
+        <path class="wing-right" d="M84 36 Q98 20 112 22 Q98 30 89 38 Z"/>
+      </svg>
+      <!-- Burung 3 -->
+      <svg class="realistic-bird bird-3" viewBox="0 0 140 64" fill="currentColor">
+        <path d="M74 34 Q96 31 118 35 L132 38 L116 40 Q94 42 72 40 Z"/>
+        <path d="M74 35 L54 32 L58 37 L53 41 L73 40 Z"/>
+        <path class="wing-left" d="M78 34 Q60 10 34 8 Q54 22 68 36 Z"/>
+        <path class="wing-right" d="M84 36 Q98 20 112 22 Q98 30 89 38 Z"/>
       </svg>
 
       <div class="curtain-petals">
@@ -783,16 +862,20 @@
       </svg>
     </div>
 
-    <div class="curtain-inner">
-      <div class="curtain-monogram">N &amp; K</div>
-      <div class="kicker">Pawiwahan Adat &amp; Resepsi</div>
-      <h2 style="color:var(--ink);margin:14px 0 10px;">Nadia <em style="color:var(--rosegold-deep);font-style:italic;">&amp;</em> Kevin</h2>
-      <p class="sans" style="font-size:12px;letter-spacing:0.18em;color:var(--muted);margin-bottom:26px;">08 – 09 JANUARI 2027</p>
-      <button class="btn-gold" id="enterBtn" type="button">Masuk Undangan</button>
+    <div class="polaroid-veil">
+      <div class="polaroid-photo">
+        <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Nadia & Kevin Polaroid Preview" />
+      </div>
+      <div class="polaroid-caption">
+        <div class="polaroid-kicker">Pawiwahan · Palangka Raya</div>
+        <h2 class="polaroid-title">Nadia <em>&amp;</em> Kevin</h2>
+        <div class="polaroid-date">08 – 09 Januari 2027</div>
+        <button class="curtain-btn-glass" id="enterBtn" type="button">Buka Undangan</button>
+      </div>
     </div>
   </div>
 
-  <!-- Floating Glass Dock -->
+  <!-- Floating Translucent Dock -->
   <nav class="dock" id="dock" aria-label="Navigasi Undangan">
     <a href="#top">Awal</a>
     <a href="#invitation">Mantra</a>
@@ -991,7 +1074,6 @@
     </section>
   </main>
 
-  <!-- Lightbox Galeri -->
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Galeri">
     <button class="lightbox-btn" id="lightboxClose" type="button" aria-label="Tutup pratinjau">&times;</button>
     <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Foto sebelumnya">&lsaquo;</button>
