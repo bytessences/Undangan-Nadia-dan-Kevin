@@ -22,12 +22,6 @@
       --ink: #243026;
       --muted: #5d6c60;
 
-      /* Palet batik Bali yang diselaraskan dengan sage & earth-tone */
-      --batik-sage: #7c907e;
-      --batik-moss: #5e7260;
-      --batik-sand: #cbb59c;
-      --batik-clay: #b79c84;
-
       --ease-couture: cubic-bezier(0.16, 1, 0.3, 1);
       --scroll: 0;
       --mx: 0px;
@@ -49,7 +43,6 @@
     body.locked { overflow: hidden; }
     .sans { font-family: "Plus Jakarta Sans", Arial, sans-serif; }
 
-    /* Motif batik Bali seamless berwarna (diredam agar tidak menabrak teks) */
     .bali-bg {
       position: fixed;
       inset: 0;
@@ -58,11 +51,10 @@
       opacity: 0.11;
       mix-blend-mode: multiply;
       background-image:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Cpath d='M0 120 C45 75, 75 45, 120 0 C165 45, 195 75, 240 120 C195 165, 165 195, 120 240 C75 195, 45 165, 0 120 Z' stroke='%235e7260' stroke-width='1.2' stroke-opacity='0.52'/%3E%3Cpath d='M120 28 C144 68, 172 96, 212 120 C172 144, 144 172, 120 212 C96 172, 68 144, 28 120 C68 96, 96 68, 120 28 Z' fill='%23cbb59c' fill-opacity='0.2' stroke='%237c907e' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M120 68 C134 92, 148 106, 172 120 C148 134, 134 148, 120 172 C106 148, 92 134, 68 120 C92 106, 106 92, 120 68 Z' fill='%23b79c84' fill-opacity='0.22' stroke='%235e7260' stroke-width='0.95' stroke-opacity='0.55'/%3E%3Cpath d='M120 92 C129 106, 134 111, 148 120 C134 129, 129 134, 120 148 C111 134, 106 129, 92 120 C106 111, 111 106, 120 92 Z' fill='%237c907e' fill-opacity='0.26'/%3E%3Cpath d='M0 0 Q42 18 54 54 Q18 42 0 0 Z' fill='%23cbb59c' fill-opacity='0.24' stroke='%235e7260' stroke-width='0.9' stroke-opacity='0.45'/%3E%3Cpath d='M240 0 Q198 18 186 54 Q222 42 240 0 Z' fill='%23cbb59c' fill-opacity='0.24' stroke='%235e7260' stroke-width='0.9' stroke-opacity='0.45'/%3E%3Cpath d='M0 240 Q42 222 54 186 Q18 198 0 240 Z' fill='%23cbb59c' fill-opacity='0.24' stroke='%235e7260' stroke-width='0.9' stroke-opacity='0.45'/%3E%3Cpath d='M240 240 Q198 222 186 186 Q222 198 240 240 Z' fill='%23cbb59c' fill-opacity='0.24' stroke='%235e7260' stroke-width='0.9' stroke-opacity='0.45'/%3E%3Cg fill='%235e7260' fill-opacity='0.42'%3E%3Ccircle cx='120' cy='12' r='1.8'/%3E%3Ccircle cx='120' cy='228' r='1.8'/%3E%3Ccircle cx='12' cy='120' r='1.8'/%3E%3Ccircle cx='228' cy='120' r='1.8'/%3E%3Ccircle cx='66' cy='66' r='1.4'/%3E%3Ccircle cx='174' cy='66' r='1.4'/%3E%3Ccircle cx='66' cy='174' r='1.4'/%3E%3Ccircle cx='174' cy='174' r='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Cpath d='M0 120 C45 75, 75 45, 120 0 C165 45, 195 75, 240 120 C195 165, 165 195, 120 240 C75 195, 45 165, 0 120 Z' stroke='%235e7260' stroke-width='1.2' stroke-opacity='0.52'/%3E%3Cpath d='M120 28 C144 68, 172 96, 212 120 C172 144, 144 172, 120 212 C96 172, 68 144, 28 120 C68 96, 96 68, 120 28 Z' fill='%23cbb59c' fill-opacity='0.2' stroke='%237c907e' stroke-width='1' stroke-opacity='0.48'/%3E%3Cpath d='M120 68 C134 92, 148 106, 172 120 C148 134, 134 148, 120 172 C106 148, 92 134, 68 120 C92 106, 106 92, 120 68 Z' fill='%23b79c84' fill-opacity='0.22' stroke='%235e7260' stroke-width='0.95' stroke-opacity='0.55'/%3E%3C/g%3E%3C/svg%3E");
       background-size: 240px 240px;
     }
 
-    /* Top progress rail */
     .rail {
       position: fixed;
       top: 0; left: 0; right: 0;
@@ -80,7 +72,6 @@
       background: linear-gradient(90deg, var(--sage-deep), var(--sage-accent), var(--sage));
     }
 
-    /* Audio toggle */
     .audio-toggle {
       position: fixed;
       top: 10px;
@@ -99,11 +90,8 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s;
     }
-    .audio-toggle:hover { background: rgba(36, 48, 38, 0.55); border-color: rgba(255, 250, 246, 0.6); }
 
-    /* Floating translucent nav */
     .dock {
       position: fixed;
       bottom: 18px;
@@ -134,15 +122,10 @@
       text-transform: uppercase;
       padding: 9px 12px;
       border-radius: 999px;
-      transition: background 0.25s, color 0.25s;
       white-space: nowrap;
     }
-    .dock a:hover, .dock a.active {
-      background: rgba(248, 250, 246, 0.2);
-      color: var(--sage-accent);
-    }
+    .dock a:hover, .dock a.active { background: rgba(248, 250, 246, 0.2); color: var(--sage-accent); }
 
-    /* Curtain */
     .curtain {
       position: fixed;
       inset: 0;
@@ -162,18 +145,8 @@
         opacity 0.65s var(--ease-couture) 0.35s,
         visibility 0s linear 1.05s;
     }
-    .curtain.open {
-      clip-path: inset(0 0 100% 0);
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-    .invite-card {
-      text-align: center;
-      padding: 12px;
-      transition: transform 0.85s var(--ease-couture), opacity 0.55s var(--ease-couture);
-    }
-    .curtain.open .invite-card { transform: translateY(-34px) scale(0.97); opacity: 0; }
+    .curtain.open { clip-path: inset(0 0 100% 0); opacity: 0; visibility: hidden; pointer-events: none; }
+    .invite-card { text-align: center; padding: 12px; }
     .invite-guest {
       margin: 0 0 10px;
       font: 400 11px/1.5 "Plus Jakarta Sans", sans-serif;
@@ -188,7 +161,6 @@
       font-size: clamp(58px, 12vw, 108px);
       font-weight: 400;
       line-height: 1.05;
-      letter-spacing: 0.02em;
       color: #fffaf6;
       text-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
     }
@@ -199,60 +171,26 @@
       font-size: 0.56em;
       margin: 0 10px;
       color: var(--sage-accent);
-      vertical-align: middle;
     }
     .curtain-btn-botanical {
-      position: relative;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 7px;
       padding: 10px 20px;
       border-radius: 999px;
       background: rgba(24, 30, 26, 0.16);
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
       border: 1px solid rgba(255, 250, 246, 0.32);
-      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
       color: #fffaf6;
       font: 500 10px/1 "Plus Jakarta Sans", sans-serif;
       letter-spacing: 0.2em;
       text-transform: uppercase;
       cursor: pointer;
-      transition:
-        background 0.3s var(--ease-couture),
-        border-color 0.3s var(--ease-couture),
-        transform 0.3s var(--ease-couture);
     }
-    .curtain-btn-botanical::before,
-    .curtain-btn-botanical::after {
-      content: "";
-      width: 10px;
-      height: 1px;
-      background: rgba(243, 226, 216, 0.45);
-      transition: width 0.3s var(--ease-couture), background 0.3s var(--ease-couture);
-    }
-    .curtain-btn-botanical .btn-arrow {
-      font-size: 12px;
-      line-height: 1;
-      transition: transform 0.3s var(--ease-couture);
-    }
-    .curtain-btn-botanical:hover {
-      background: rgba(255, 250, 246, 0.16);
-      border-color: rgba(255, 250, 246, 0.62);
-      transform: translateY(-1px);
-    }
-    .curtain-btn-botanical:hover::before,
-    .curtain-btn-botanical:hover::after { width: 14px; background: rgba(255, 250, 246, 0.78); }
-    .curtain-btn-botanical:hover .btn-arrow { transform: translateX(3px); }
 
     @keyframes kenBurns { 0% { transform: scale(1.01) translateY(0); } 100% { transform: scale(1.06) translateY(-5px); } }
-    @keyframes goldSweep { 0% { transform: translateX(-160%) skewX(-22deg); } 58%, 100% { transform: translateX(260%) skewX(-22deg); } }
     @keyframes swayA { 0%, 100% { transform: rotate(-2deg) translate3d(var(--mx), var(--my), 0); } 50% { transform: rotate(4deg) translate3d(var(--mx), var(--my), 0); } }
     @keyframes swayB { 0%, 100% { transform: rotate(2deg) translate3d(calc(var(--mx) * -1), calc(var(--my) * -1), 0); } 50% { transform: rotate(-4deg) translate3d(calc(var(--mx) * -1), calc(var(--my) * -1), 0); } }
-    @keyframes floatLeaf { 0% { transform: translate3d(0, -8%, 0) rotate(0deg); opacity: 0; } 15% { opacity: 0.65; } 85% { opacity: 0.38; } 100% { transform: translate3d(-44px, 112vh, 0) rotate(280deg); opacity: 0; } }
 
-    /* Hero */
     .hero {
       min-height: 100svh;
       position: relative;
@@ -264,14 +202,10 @@
         radial-gradient(circle at 76% 32%, rgba(124, 144, 126, 0.14), transparent 55%),
         linear-gradient(165deg, rgba(249, 251, 248, 0.94) 0%, rgba(234, 238, 231, 0.95) 56%, rgba(221, 228, 217, 0.96) 100%);
       color: var(--ink);
-      transform: scale(1.04);
-      opacity: 0.85;
-      transition: transform 1.15s var(--ease-couture), opacity 0.9s var(--ease-couture);
     }
-    body.unlocked .hero { transform: scale(1); opacity: 1; }
     .hero-grid { width: min(100%, 1060px); display: grid; grid-template-columns: 0.96fr 1.04fr; gap: 48px; align-items: center; position: relative; z-index: 3; }
     .kicker { font: 500 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.34em; text-transform: uppercase; color: var(--sage-deep); }
-    .hero h1 { margin: 14px 0 12px; font-size: clamp(54px, 8vw, 98px); line-height: 0.96; font-weight: 300; letter-spacing: -0.02em; color: var(--ink); }
+    .hero h1 { margin: 14px 0 12px; font-size: clamp(54px, 8vw, 98px); line-height: 0.96; font-weight: 300; }
     .hero h1 em { font-style: italic; color: var(--sage-deep); font-weight: 400; }
     .hero-sub { font: 400 11.5px/1.8 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted); margin-bottom: 24px; }
     .hero-guest { padding-left: 16px; margin: 22px 0 24px; font-size: 19px; color: var(--ink); background: linear-gradient(180deg, var(--sage), transparent) left / 1.5px 100% no-repeat; }
@@ -285,64 +219,26 @@
       letter-spacing: 0.18em;
       text-transform: uppercase;
       cursor: pointer;
-      transition: background 0.25s, border-color 0.25s;
     }
-    .btn-ghost:hover { background: #ffffff; border-color: var(--sage-deep); }
     .stage-frame { position: relative; width: min(100%, 430px); margin: 0 auto; overflow: hidden; background: var(--peach-soft); box-shadow: 0 24px 56px rgba(83, 102, 86, 0.16); }
     .stage-frame img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; animation: kenBurns 14s ease-in-out infinite alternate; }
 
     .branch { position: absolute; pointer-events: none; color: rgba(94, 114, 96, 0.36); z-index: 2; }
     .branch-tl { top: -18px; left: -24px; width: clamp(150px, 26vw, 290px); transform-origin: 10% 10%; animation: swayA 9s ease-in-out infinite; }
     .branch-br { bottom: -20px; right: -24px; width: clamp(160px, 28vw, 310px); transform-origin: 90% 90%; animation: swayB 10.5s ease-in-out infinite; }
-    .leaves { position: absolute; inset: 0; pointer-events: none; overflow: hidden; z-index: 2; }
-    .leaf { position: absolute; top: -24px; width: 8px; height: 13px; border-radius: 100% 0 100% 0; background: linear-gradient(135deg, rgba(124, 144, 126, 0.42), rgba(221, 228, 217, 0.25)); animation: floatLeaf linear infinite; }
-    .leaf:nth-child(1) { left: 9%; animation-duration: 12s; animation-delay: 0s; }
-    .leaf:nth-child(2) { left: 27%; animation-duration: 15s; animation-delay: -5s; transform: scale(0.8); }
-    .leaf:nth-child(3) { left: 54%; animation-duration: 13.5s; animation-delay: -9s; transform: scale(1.15); }
-    .leaf:nth-child(4) { left: 76%; animation-duration: 16s; animation-delay: -3s; transform: scale(0.75); }
-    .leaf:nth-child(5) { left: 91%; animation-duration: 14s; animation-delay: -7s; transform: scale(0.95); }
 
     .btn-gold {
-      position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 10px;
+      display: inline-flex; align-items: center; gap: 10px;
       padding: 13px 24px; color: var(--sage-ink);
       background: linear-gradient(135deg, var(--sage), var(--sage-deep));
       text-decoration: none; font: 500 10.5px/1 "Plus Jakarta Sans", sans-serif;
       letter-spacing: 0.2em; text-transform: uppercase; border: 0; cursor: pointer;
-      box-shadow: 0 12px 26px rgba(94, 114, 96, 0.22);
-      transition: transform 0.45s var(--ease-couture), box-shadow 0.45s var(--ease-couture);
     }
-    .btn-gold:disabled { opacity: 0.65; cursor: not-allowed; }
-    .btn-gold::after { content: ""; position: absolute; inset: 0; width: 45%; background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.36), transparent); animation: goldSweep 5.5s var(--ease-couture) infinite; }
-    .btn-gold:hover:not(:disabled) { transform: translateY(-2px); box-shadow: 0 16px 32px rgba(94, 114, 96, 0.28); }
 
     main { position: relative; isolation: isolate; }
-    main > section .wrap, main > section .gallery-grid { position: relative; z-index: 2; }
-
-    .ambient-botanical { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; opacity: 0; transition: opacity 0.6s var(--ease-couture); }
-    body.ambient-active .ambient-botanical { opacity: 1; }
-    .ambient-leaf {
-      position: absolute; top: -36px; width: var(--size, 14px); height: calc(var(--size, 14px) * 1.55);
-      border-radius: 100% 0 100% 0; border: 1px solid rgba(94, 114, 96, 0.24);
-      background: linear-gradient(145deg, rgba(124, 144, 126, 0.16), rgba(221, 228, 217, 0.06));
-      animation: ambientDrift var(--dur, 18s) linear var(--delay, 0s) infinite;
-    }
-    body.on-moss .ambient-leaf { border-color: rgba(243, 226, 216, 0.3); }
-    .ambient-twig { position: absolute; width: clamp(140px, 22vw, 240px); color: rgba(94, 114, 96, 0.18); animation: ambientSway 11s ease-in-out infinite; }
-    body.on-moss .ambient-twig { color: rgba(243, 226, 216, 0.22); }
-    .ambient-twig--left { top: 14%; left: -28px; }
-    .ambient-twig--right { bottom: 18%; right: -28px; transform: scale(-1); animation-delay: -5s; }
-    @keyframes ambientDrift {
-      0% { transform: translate3d(0, -6vh, 0) rotate(0deg); opacity: 0; }
-      12% { opacity: 0.7; } 88% { opacity: 0.5; }
-      100% { transform: translate3d(-48px, 108vh, 0) rotate(240deg); opacity: 0; }
-    }
-    @keyframes ambientSway { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
-
     section { padding: 96px clamp(28px, 6.5vw, 108px); position: relative; }
-    #invitation { padding-top: 112px; background: rgba(244, 246, 242, 0.88); }
-    #location { background: rgba(244, 246, 242, 0.88); }
-    #rsvp { background: rgba(244, 246, 242, 0.88); }
-    #turut-mengundang { background: rgba(244, 246, 242, 0.88); }
+    #invitation, #location, #rsvp, #turut-mengundang { background: rgba(244, 246, 242, 0.88); }
+    #invitation { padding-top: 112px; }
     .wrap { width: min(100%, 1040px); margin: 0 auto; }
     .center { text-align: center; }
     .label { font: 500 10.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.3em; text-transform: uppercase; color: var(--sage-deep); }
@@ -352,70 +248,28 @@
     .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.9s var(--ease-couture), transform 0.9s var(--ease-couture); }
     .reveal.in { opacity: 1; transform: translateY(0); }
 
-    .bali-ornament { width: min(260px, 72vw); height: 18px; margin: 0 auto 14px; color: rgba(94, 114, 96, 0.45); display: block; }
     .sanctum {
-      position: relative;
-      margin: 34px auto 44px;
-      max-width: 720px;
-      padding: 28px 24px;
+      position: relative; margin: 34px auto 44px; max-width: 720px; padding: 28px 24px;
       background: linear-gradient(165deg, rgba(247, 244, 236, 0.99) 0%, rgba(239, 234, 224, 0.99) 100%);
-      border: 1px solid rgba(94, 114, 96, 0.28);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(94, 114, 96, 0.14);
-      text-align: center;
+      border: 1px solid rgba(94, 114, 96, 0.28); text-align: center;
     }
-    .sanctum::before,
-    .sanctum::after {
-      content: "❖";
-      position: absolute;
-      top: 10px;
-      color: rgba(94, 114, 96, 0.42);
-      font-size: 14px;
-    }
-    .sanctum::before { left: 14px; }
-    .sanctum::after { right: 14px; }
     .mantra-skt { font-style: italic; font-size: clamp(20px, 2.5vw, 25px); color: var(--sage-deep); margin: 0 0 12px; }
     .mantra-id { font-size: 18px; color: var(--ink); margin: 0; }
 
     .couple-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 24px; align-items: center; margin-top: 36px; }
-    .monolith {
-      padding: 34px 28px;
-      background: rgba(249, 251, 248, 0.98);
-      border: 1px solid rgba(94, 114, 96, 0.16);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 40px rgba(94, 114, 96, 0.07);
-      transition: transform 0.6s var(--ease-couture);
-    }
-    .monolith:hover { transform: translateY(-5px); }
+    .monolith { padding: 34px 28px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.16); }
     .monolith h3 { font-size: 31px; font-weight: 400; margin: 6px 0 8px; }
     .monolith p { margin: 0; font: 400 13px/1.7 "Plus Jakarta Sans", sans-serif; color: var(--muted); }
     .ampersand-big { font-size: 52px; font-style: italic; color: var(--sage); }
 
-    /* Band gelap dengan motif batik Bali seamless warna hangat */
-    .band-dark {
-      padding-bottom: 122px;
-      background:
-        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' viewBox='0 0 240 240'%3E%3Cg fill='none'%3E%3Cpath d='M0 120 C45 75, 75 45, 120 0 C165 45, 195 75, 240 120 C195 165, 165 195, 120 240 C75 195, 45 165, 0 120 Z' stroke='%23f3e2d8' stroke-width='1.1' stroke-opacity='0.24'/%3E%3Cpath d='M120 68 C134 92, 148 106, 172 120 C148 134, 134 148, 120 172 C106 148, 92 134, 68 120 C92 106, 106 92, 120 68 Z' fill='%23f3e2d8' fill-opacity='0.1' stroke='%23eaeee7' stroke-width='0.9' stroke-opacity='0.22'/%3E%3Ccircle cx='120' cy='120' r='5' fill='%23f3e2d8' fill-opacity='0.22'/%3E%3C/g%3E%3C/svg%3E") repeat,
-        linear-gradient(180deg, rgba(124, 144, 126, 0.96) 0%, rgba(94, 114, 96, 0.98) 100%);
-      color: var(--sage-ink);
-    }
+    .band-dark { padding-bottom: 122px; background: linear-gradient(180deg, rgba(124, 144, 126, 0.96) 0%, rgba(94, 114, 96, 0.98) 100%); color: var(--sage-ink); }
     .band-dark .label { color: var(--sage-accent); }
-    .band-dark .label::after { background: linear-gradient(90deg, transparent, var(--sage-accent), transparent); }
     .cards-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 40px; }
-
-    .card-lux {
-      display: block; text-decoration: none; padding: 32px 28px;
-      border: 1px solid var(--sage-border); background: rgba(255, 255, 255, 0.14);
-      transition: transform 0.5s var(--ease-couture), background 0.4s, border-color 0.35s;
-    }
-    .card-lux:hover { transform: translateY(-5px); background: rgba(255, 255, 255, 0.22); border-color: var(--sage-accent); }
+    .card-lux { padding: 32px 28px; border: 1px solid var(--sage-border); background: rgba(255, 255, 255, 0.14); }
     .card-lux h3 { font-size: 30px; font-weight: 400; margin: 0 0 12px; color: var(--sage-ink); }
     .card-lux p { margin: 6px 0; font: 300 13.5px/1.8 "Plus Jakarta Sans", sans-serif; color: rgba(248, 250, 246, 0.94); }
     .card-actions { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-top: 18px; }
-    .card-map-cta, .card-ics-btn {
-      background: none; border: 0; padding: 0 0 4px; cursor: pointer;
-      font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--sage-accent); border-bottom: 1px solid rgba(243, 226, 216, 0.42);
-      text-decoration: none;
-    }
+    .card-map-cta, .card-ics-btn { background: none; border: 0; padding: 0 0 4px; cursor: pointer; font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; color: var(--sage-accent); border-bottom: 1px solid rgba(243, 226, 216, 0.42); text-decoration: none; }
 
     .timer { display: grid; grid-template-columns: repeat(4, minmax(72px, 1fr)); gap: 14px; max-width: 560px; margin: 44px auto 0; }
     .timer > div { padding: 18px 10px; background: rgba(255, 255, 255, 0.14); border: 1px solid var(--sage-border); text-align: center; }
@@ -423,52 +277,33 @@
     .timer span { font: 500 10px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: rgba(248, 250, 246, 0.9); }
 
     .maps-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 34px; }
-    .venue-box { position: relative; padding: 24px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.16); box-shadow: 0 22px 54px rgba(94, 114, 96, 0.1); scroll-margin-top: 36px; transition: transform 0.45s var(--ease-couture), border-color 0.35s; }
-    .venue-box.focused { border-color: var(--sage-deep); transform: translateY(-4px); }
-    .venue-box.focused::after {
-      content: "Dipilih";
-      position: absolute; top: 16px; right: 16px; padding: 5px 10px; border-radius: 999px;
-      background: var(--sage-deep); color: var(--sage-ink);
-      font: 500 9.5px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
-    }
+    .venue-box { padding: 24px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.16); }
     .venue-tag { font: 600 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: var(--sage-deep); margin-bottom: 12px; }
     .map-frame-wrap { width: 100%; aspect-ratio: 16 / 10; overflow: hidden; background: var(--peach-soft); margin-bottom: 20px; }
     .map-frame-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .venue-title { font-size: 24px; font-weight: 500; margin: 0 0 6px; letter-spacing: 0.04em; text-transform: uppercase; }
+    .venue-title { font-size: 24px; font-weight: 500; margin: 0 0 6px; text-transform: uppercase; }
     .venue-addr { font: 400 13px/1.65 "Plus Jakarta Sans", sans-serif; color: var(--muted); margin: 0 0 18px; }
 
-    /* Gallery: opacity tinggi agar judul & tombol filter tetap kontras */
     .gallery-section { background: rgba(234, 238, 231, 0.94); padding-left: 0; padding-right: 0; }
     .filter-bar { display: flex; justify-content: center; gap: 8px; margin-top: 18px; flex-wrap: wrap; }
-    .filter-btn {
-      padding: 8px 16px; border-radius: 999px;
-      border: 1px solid rgba(94, 114, 96, 0.34); background: rgba(255, 255, 255, 0.92);
-      color: var(--ink); font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer;
-    }
+    .filter-btn { padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.34); background: rgba(255, 255, 255, 0.92); color: var(--ink); font: 500 10px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.18em; text-transform: uppercase; cursor: pointer; }
     .filter-btn.active { background: var(--sage-deep); color: var(--sage-ink); border-color: var(--sage-deep); }
-    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 4px; margin-top: 30px; width: 100%; padding: 0 clamp(28px, 6.5vw, 108px); }
-    .gallery-item { position: relative; margin: 0; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--peach-deep); cursor: pointer; transition: transform 0.6s var(--ease-couture); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 12px; margin-top: 30px; width: 100%; padding: 0 clamp(28px, 6.5vw, 108px); }
+    .gallery-item { margin: 0; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; background: var(--peach-deep); cursor: pointer; }
     .gallery-item.hidden { display: none; }
-    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.9s var(--ease-couture); }
-    .gallery-item:hover img { transform: scale(1.04); }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    @media (min-width: 960px) {
-      .gallery-grid { grid-template-columns: repeat(3, 1fr); gap: 12px; }
-      .gallery-item:nth-child(2), .gallery-item:nth-child(5) { transform: translateY(18px); }
-      .gallery-item:nth-child(3) { aspect-ratio: 3 / 4; }
-    }
-
-    .lightbox { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 24px; background: rgba(36, 48, 38, 0.92); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; transition: opacity 0.35s var(--ease-couture); }
+    .lightbox { position: fixed; inset: 0; z-index: 150; display: grid; place-items: center; padding: 24px; background: rgba(36, 48, 38, 0.92); opacity: 0; pointer-events: none; }
     .lightbox.open { opacity: 1; pointer-events: auto; }
     .lightbox img { max-width: min(92vw, 960px); max-height: 80svh; object-fit: contain; }
     .lightbox-btn { position: fixed; top: 20px; right: 20px; width: 44px; height: 44px; border: 0; background: rgba(248, 250, 246, 0.18); color: #fff; font-size: 24px; cursor: pointer; }
     .lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); width: 46px; height: 46px; border: 0; background: rgba(248, 250, 246, 0.16); color: #fff; font-size: 26px; cursor: pointer; }
     .lightbox-prev { left: 18px; }
     .lightbox-next { right: 18px; }
-    .lightbox-caption { margin-top: 12px; text-align: center; font: 400 12px/1.5 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.16em; text-transform: uppercase; color: var(--sage-ink); }
+    .lightbox-caption { margin-top: 12px; text-align: center; font: 400 12px/1.5 "Plus Jakarta Sans", sans-serif; color: var(--sage-ink); }
 
     .split-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 34px; }
-    .panel-card { padding: 30px 26px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.18); box-shadow: 0 16px 40px rgba(94, 114, 96, 0.06); }
+    .panel-card { padding: 30px 26px; background: rgba(249, 251, 248, 0.98); border: 1px solid rgba(94, 114, 96, 0.18); }
     .panel-card h3 { margin: 0 0 14px; font: 600 12px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--sage-deep); }
     .field { width: 100%; padding: 11px 13px; margin-bottom: 12px; border: 1px solid rgba(94, 114, 96, 0.26); background: #fff; color: var(--ink); font: 400 13px/1.4 "Plus Jakarta Sans", sans-serif; }
     .wish-feed { margin-top: 18px; display: grid; gap: 10px; max-height: 260px; overflow-y: auto; }
@@ -480,38 +315,26 @@
     .account-row:last-child { border-bottom: none; }
 
     .dress-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .swatch {
-      display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px;
-      border: 1px solid rgba(94, 114, 96, 0.22); background: rgba(255, 255, 255, 0.85);
-      font: 500 10.5px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink);
-    }
+    .swatch { display: inline-flex; align-items: center; gap: 7px; padding: 5px 10px; border-radius: 999px; border: 1px solid rgba(94, 114, 96, 0.22); background: rgba(255, 255, 255, 0.85); font: 500 10.5px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); }
     .swatch i { width: 11px; height: 11px; border-radius: 50%; display: inline-block; border: 1px solid rgba(0, 0, 0, 0.12); }
 
     .witness-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 38px; }
-    .witness-col {
-      padding: 34px 28px;
-      background:
-        radial-gradient(circle at 20% 15%, rgba(255, 255, 255, 0.82), transparent 55%),
-        linear-gradient(165deg, rgba(247, 244, 236, 0.99) 0%, rgba(239, 234, 224, 0.99) 100%);
-      border: 1px solid rgba(94, 114, 96, 0.3);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 16px 40px rgba(94, 114, 96, 0.06);
-    }
+    .witness-col { padding: 34px 28px; background: linear-gradient(165deg, rgba(247, 244, 236, 0.99) 0%, rgba(239, 234, 224, 0.99) 100%); border: 1px solid rgba(94, 114, 96, 0.3); }
     .witness-col h3 { margin: 0 0 18px; font: 600 12px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.24em; text-transform: uppercase; color: #465848; }
     .witness-list { list-style: none; margin: 0; padding: 0; }
-    .witness-list li { padding: 10px 0; font-size: 19px; color: #1f2a21; border-bottom: 1px solid rgba(94, 114, 96, 0.22); opacity: 0; transform: translateY(14px); transition: opacity 0.7s var(--ease-couture), transform 0.7s var(--ease-couture); transition-delay: calc(var(--i, 0) * 65ms); }
-    .witness-col.in .witness-list li { opacity: 1; transform: translateY(0); }
+    .witness-list li { padding: 10px 0; font-size: 19px; color: #1f2a21; border-bottom: 1px solid rgba(94, 114, 96, 0.22); }
     .witness-list li:last-child { border-bottom: none; }
 
     .toast {
       position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%) translateY(12px);
       z-index: 200; padding: 10px 18px; border-radius: 999px;
       background: rgba(36, 48, 38, 0.92); color: #fffaf6;
-      font: 500 11px/1 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.12em;
+      font: 500 11px/1 "Plus Jakarta Sans", sans-serif;
       opacity: 0; pointer-events: none; transition: opacity 0.25s, transform 0.25s;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    footer { padding: 86px clamp(28px, 6.5vw, 108px) 124px; text-align: center; background: var(--sage-deep); color: var(--sage-ink); position: relative; z-index: 2; }
+    footer { padding: 86px clamp(28px, 6.5vw, 108px) 124px; text-align: center; background: var(--sage-deep); color: var(--sage-ink); }
     .tiny { margin-top: 14px; font: 400 10.5px/1.9 "Plus Jakarta Sans", sans-serif; letter-spacing: 0.2em; color: rgba(248, 250, 246, 0.78); }
 
     @media (max-width: 860px) {
@@ -520,17 +343,6 @@
       .hero-actions { justify-content: center; }
       .couple-grid, .cards-2, .maps-2, .split-2, .witness-grid { grid-template-columns: 1fr; }
       .ampersand-big { text-align: center; }
-      .dock { gap: 2px; padding: 6px; border-radius: 18px; }
-      .dock a { padding: 9px 8px; font-size: 9.5px; letter-spacing: 0.1em; }
-    }
-    @media (max-width: 560px) {
-      .curtain-btn-botanical { padding: 9px 16px; letter-spacing: 0.16em; }
-      .gallery-grid { grid-template-columns: 1fr; gap: 4px; }
-      .gallery-item { aspect-ratio: 4 / 3; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
-      .reveal, .witness-list li { opacity: 1 !important; transform: none !important; }
     }
   </style>
 </head>
@@ -546,7 +358,7 @@
       <h2 class="invite-names">Nadia <em>&</em> Kevin</h2>
       <button class="curtain-btn-botanical" id="enterBtn" type="button">
         <span>Buka Undangan</span>
-        <span class="btn-arrow" aria-hidden="true">→</span>
+        <span aria-hidden="true">→</span>
       </button>
     </div>
   </div>
@@ -564,20 +376,10 @@
   <header class="hero" id="top">
     <svg class="branch branch-tl" viewBox="0 0 280 220" fill="none" aria-hidden="true">
       <path d="M-10 12 C62 34, 134 78, 232 148" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M76 52 C94 26, 118 16, 144 12" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      <path d="M148 94 C178 78, 204 78, 234 84" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      <ellipse cx="140" cy="14" rx="16" ry="5.5" transform="rotate(-20 140 14)" fill="currentColor" fill-opacity="0.22"/>
-      <ellipse cx="228" cy="83" rx="17" ry="6" transform="rotate(10 228 83)" fill="currentColor" fill-opacity="0.22"/>
     </svg>
-    <div class="leaves" aria-hidden="true"><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span><span class="leaf"></span></div>
     <svg class="branch branch-br" viewBox="0 0 280 220" fill="none" aria-hidden="true">
       <path d="M290 208 C218 186, 146 142, 48 72" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-      <path d="M204 168 C186 194, 162 204, 136 208" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      <path d="M132 126 C102 142, 76 142, 46 136" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      <ellipse cx="140" cy="206" rx="16" ry="5.5" transform="rotate(-20 140 206)" fill="currentColor" fill-opacity="0.22"/>
-      <ellipse cx="52" cy="137" rx="17" ry="6" transform="rotate(10 52 137)" fill="currentColor" fill-opacity="0.22"/>
     </svg>
-
     <div class="hero-grid">
       <div>
         <div class="kicker">The Wedding Celebration</div>
@@ -596,45 +398,19 @@
   </header>
 
   <main>
-    <div class="ambient-botanical" aria-hidden="true">
-      <svg class="ambient-twig ambient-twig--left" viewBox="0 0 240 180" fill="none">
-        <path d="M-8 24 C65 44, 130 84, 212 146" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M84 58 C102 34, 128 28, 152 32" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-        <path d="M142 98 C168 88, 192 92, 212 104" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <svg class="ambient-twig ambient-twig--right" viewBox="0 0 240 180" fill="none">
-        <path d="M-8 24 C65 44, 130 84, 212 146" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
-        <path d="M84 58 C102 34, 128 28, 152 32" stroke="currentColor" stroke-width="1" stroke-linecap="round"/>
-      </svg>
-      <span class="ambient-leaf" style="left:8%;--size:12px;--dur:19s;--delay:0s;"></span>
-      <span class="ambient-leaf" style="left:22%;--size:16px;--dur:23s;--delay:-6s;"></span>
-      <span class="ambient-leaf" style="left:41%;--size:11px;--dur:21s;--delay:-12s;"></span>
-      <span class="ambient-leaf" style="left:63%;--size:15px;--dur:24s;--delay:-4s;"></span>
-      <span class="ambient-leaf" style="left:79%;--size:12px;--dur:20s;--delay:-15s;"></span>
-      <span class="ambient-leaf" style="left:92%;--size:14px;--dur:22s;--delay:-9s;"></span>
-    </div>
-
     <section id="invitation">
       <div class="wrap">
         <div class="center">
-          <svg class="bali-ornament" viewBox="0 0 260 18" fill="none" aria-hidden="true">
-            <path d="M10 9 H96 M164 9 H250" stroke="currentColor" stroke-width="0.9"/>
-            <path d="M130 2 L140 9 L130 16 L120 9 Z" stroke="currentColor" stroke-width="0.9"/>
-            <circle cx="105" cy="9" r="2" fill="currentColor"/>
-            <circle cx="155" cy="9" r="2" fill="currentColor"/>
-          </svg>
           <div class="label reveal">Dengan Penuh Kebahagiaan</div>
           <h2 class="reveal">Om Swastyastu</h2>
           <p class="reveal" style="max-width:640px;margin:0 auto;color:var(--muted);">
             Dengan memohon anugerah Ida Sang Hyang Widhi Wasa, kami bermaksud mengundang Bapak/Ibu/Saudara/i untuk hadir pada hari bahagia pernikahan kami.
           </p>
         </div>
-
         <blockquote class="sanctum reveal">
           <p class="mantra-skt">Om iha iwa stam ma wi yaustam wiswam ayur wyasnutam kridantau putrair naptrbhih modamanau swe grhe</p>
-          <p class="mantra-id">“Wahai Hyang Widhi Wasa, anugerahkanlah kepada pasangan pengantin ini kebahagiaan, keduanya tiada terpisahkan dan panjang umur. Semoga pengantin ini dianugerahkan putra dan cucu yang memberikan penghiburan, tinggal di rumah yang penuh kegembiraan.”</p>
+          <p class="mantra-id">“Wahai Hyang Widhi Wasa, anugerahkanlah kepada pasangan pengantin ini kebahagiaan, keduanya tiada terpisahkan dan panjang umur.”</p>
         </blockquote>
-
         <div class="couple-grid">
           <article class="monolith reveal center">
             <div class="label" style="margin-bottom:8px;">Mempelai Wanita</div>
@@ -656,41 +432,29 @@
         <div class="center">
           <div class="label reveal">Save The Date</div>
           <h2 class="reveal">Waktu & Tempat</h2>
-          <p class="sans reveal" style="font-size:13px;color:rgba(248,250,246,0.88);">
-            Klik kartu prosesi untuk menyorot peta terkait atau simpan jadwal ke kalender Anda.
-          </p>
         </div>
-
         <div class="cards-2">
           <div class="card-lux reveal">
-            <a href="#location" data-map-target="map-adat" style="text-decoration:none;color:inherit;display:block;">
-              <div class="kicker" style="color:var(--sage-accent);margin-bottom:8px;">Prosesi I</div>
-              <h3>Adat</h3>
-              <p>Jumat, 08 Januari 2027</p>
-              <p>08.00 – Selesai</p>
-              <p>Jl. Kinibalu, Komp. Pura No.11</p>
-            </a>
+            <div class="kicker" style="color:var(--sage-accent);margin-bottom:8px;">Prosesi I</div>
+            <h3>Adat</h3>
+            <p>Jumat, 08 Januari 2027 · 08.00 – Selesai</p>
+            <p>Jl. Kinibalu, Komp. Pura No.11</p>
             <div class="card-actions">
-              <a class="card-map-cta" href="#location" data-map-target="map-adat">Ke Lokasi Maps Adat →</a>
+              <a class="card-map-cta" href="#map-adat">Ke Lokasi Maps Adat →</a>
               <button class="card-ics-btn" type="button" data-ics="adat">+ Kalender Adat</button>
             </div>
           </div>
-
           <div class="card-lux reveal">
-            <a href="#location" data-map-target="map-resepsi" style="text-decoration:none;color:inherit;display:block;">
-              <div class="kicker" style="color:var(--sage-accent);margin-bottom:8px;">Prosesi II</div>
-              <h3>Resepsi</h3>
-              <p>Sabtu, 09 Januari 2027</p>
-              <p>11.00 – 15.00 WIB</p>
-              <p>Jl. Kinibalu, Aula Pura Pitamaha</p>
-            </a>
+            <div class="kicker" style="color:var(--sage-accent);margin-bottom:8px;">Prosesi II</div>
+            <h3>Resepsi</h3>
+            <p>Sabtu, 09 Januari 2027 · 11.00 – 15.00 WIB</p>
+            <p>Jl. Kinibalu, Aula Pura Pitamaha</p>
             <div class="card-actions">
-              <a class="card-map-cta" href="#location" data-map-target="map-resepsi">Ke Lokasi Maps Resepsi →</a>
+              <a class="card-map-cta" href="#map-resepsi">Ke Lokasi Maps Resepsi →</a>
               <button class="card-ics-btn" type="button" data-ics="resepsi">+ Kalender Resepsi</button>
             </div>
           </div>
         </div>
-
         <div class="timer reveal" aria-label="Hitung mundur">
           <div><strong id="days">--</strong><span>Hari</span></div>
           <div><strong id="hours">--</strong><span>Jam</span></div>
@@ -706,25 +470,23 @@
           <div class="label reveal">Lokasi Acara</div>
           <h2 class="reveal">Dengan senang hati kami menanti kehadiran Anda</h2>
         </div>
-
         <div class="maps-2">
           <article class="venue-box reveal" id="map-adat">
             <div class="venue-tag">Prosesi I · Lokasi Adat</div>
             <div class="map-frame-wrap">
-              <iframe title="Peta Lokasi Adat" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Jl.%20Kinibalu%20Komp.%20Pura%20Palangka%20Raya&z=17&output=embed"></iframe>
+              <iframe title="Peta Lokasi Adat" loading="lazy" src="https://maps.google.com/maps?q=Jl.%20Kinibalu%20Komp.%20Pura%20Palangka%20Raya&z=17&output=embed"></iframe>
             </div>
             <h3 class="venue-title">Komp. Pura No. 11 (Adat)</h3>
-            <p class="venue-addr">Jl. Kinibalu, Palangka, Kec. Jekan Raya, Kota Palangka Raya, Kalimantan Tengah</p>
+            <p class="venue-addr">Jl. Kinibalu, Palangka, Kec. Jekan Raya, Kota Palangka Raya</p>
             <a class="btn-gold" href="https://maps.google.com/?q=Jl.+Kinibalu+Komp.+Pura+Palangka+Raya" target="_blank" rel="noopener">Buka Google Maps</a>
           </article>
-
           <article class="venue-box reveal" id="map-resepsi">
             <div class="venue-tag">Prosesi II · Lokasi Resepsi</div>
             <div class="map-frame-wrap">
-              <iframe title="Peta Lokasi Resepsi Aula Pura Pitamaha" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=QWV7%2B73Q%2C%20Palangka%2C%20Kec.%20Jekan%20Raya%2C%20Kota%20Palangka%20Raya%2C%20Kalimantan%20Tengah%2074874&z=17&output=embed"></iframe>
+              <iframe title="Peta Lokasi Resepsi Aula Pura Pitamaha" loading="lazy" src="https://maps.google.com/maps?q=QWV7%2B73Q%2C%20Palangka%2C%20Kec.%20Jekan%20Raya%2C%20Kota%20Palangka%20Raya&z=17&output=embed"></iframe>
             </div>
             <h3 class="venue-title">Aula Pura Pitamaha</h3>
-            <p class="venue-addr">Plus Code QWV7+73Q, Palangka, Kec. Jekan Raya, Kota Palangka Raya, Kalimantan Tengah 74874</p>
+            <p class="venue-addr">Plus Code QWV7+73Q, Palangka, Kec. Jekan Raya, Kota Palangka Raya</p>
             <a class="btn-gold" href="https://maps.google.com/?q=QWV7%2B73Q%2C+Palangka%2C+Jekan+Raya%2C+Palangka+Raya" target="_blank" rel="noopener">Buka Google Maps</a>
           </article>
         </div>
@@ -736,7 +498,7 @@
         <div class="center">
           <div class="label reveal">Momen Prewedding & Pernikahan</div>
           <h2 class="reveal">Galeri Kenangan</h2>
-          <div class="filter-bar reveal" role="tablist" aria-label="Filter Galeri">
+          <div class="filter-bar reveal">
             <button class="filter-btn active" type="button" data-filter="all">Semua</button>
             <button class="filter-btn" type="button" data-filter="prewedding">Prewedding</button>
             <button class="filter-btn" type="button" data-filter="detail">Detail</button>
@@ -782,9 +544,6 @@
 
           <div class="panel-card reveal">
             <h3>Amplop Digital & Tanda Kasih</h3>
-            <p class="sans" style="font-size:13px;color:var(--muted);margin-top:0;">
-              Tanpa mengurangi rasa hormat, tanda kasih dapat disampaikan melalui rekening berikut:
-            </p>
             <div class="account-row">
               <div>
                 <div class="sans" style="font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--sage-deep);">BCA · a.n. Ni Putu Nadia</div>
@@ -807,7 +566,6 @@
                   <span class="swatch"><i style="background:#efe8dc;"></i>Cream</span>
                   <span class="swatch"><i style="background:#9c846d;"></i>Earth Tone</span>
                 </div>
-                <p class="sans" style="margin:8px 0 0;font-size:12.5px;color:var(--muted);">Gunakan alas kaki yang nyaman untuk area pura & halaman.</p>
               </div>
             </div>
           </div>
@@ -849,22 +607,18 @@
   </main>
 
   <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau Foto Galeri">
-    <button class="lightbox-btn" id="lightboxClose" type="button" aria-label="Tutup pratinjau">×</button>
-    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button" aria-label="Foto sebelumnya">‹</button>
+    <button class="lightbox-btn" id="lightboxClose" type="button">×</button>
+    <button class="lightbox-nav lightbox-prev" id="lightboxPrev" type="button">‹</button>
     <div>
       <img id="lightboxImg" src="" alt="" />
       <div class="lightbox-caption" id="lightboxCaption"></div>
     </div>
-    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button" aria-label="Foto berikutnya">›</button>
+    <button class="lightbox-nav lightbox-next" id="lightboxNext" type="button">›</button>
   </div>
 
   <footer>
     <div class="label">Terima Kasih</div>
     <h2 style="margin:14px 0 8px;">Nadia <em style="font-style:italic;color:var(--sage-accent);">&</em> Kevin</h2>
-    <p class="sans" style="max-width:560px;margin:0 auto;font-size:13px;color:rgba(248,250,246,0.86);">
-      Merupakan suatu kehormatan dan kebahagiaan bagi kami atas kehadiran serta doa restu Anda.
-    </p>
-    <div class="tiny">OMNE INITIUM NOVUM EST · SETIAP AWAL ADALAH HAL BARU</div>
     <div class="tiny">Om Shanti Shanti Shanti Om</div>
   </footer>
 
@@ -887,9 +641,6 @@
     setInterval(tick, 1000);
 
     document.addEventListener("DOMContentLoaded", () => {
-      const RSVP_WEB_APP_URL = "https://script.google.com/macros/s/GANTI_DENGAN_DEPLOYMENT_ID/exec";
-      const STORAGE_KEY = "pawiwahan_nk_wishes_v1";
-
       const toastEl = document.getElementById("toast");
       const showToast = (msg) => {
         if (!toastEl) return;
@@ -905,9 +656,6 @@
         } catch {
           const ta = document.createElement("textarea");
           ta.value = text;
-          ta.setAttribute("readonly", "");
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
           document.body.appendChild(ta);
           ta.select();
           document.execCommand("copy");
@@ -915,125 +663,80 @@
         }
       };
 
-      const escapeHtml = (str) =>
-        String(str || "").replace(/[&<>"']/g, (m) => ({
-          "&": "&", "<": "<", ">": ">", '"': """, "'": "'"
-        }[m]));
-
-      const normalizeGuestToParam = (raw) => {
-        const cleaned = String(raw || "").trim().replace(/\s+/g, " ");
-        if (!cleaned) return "";
-        if (/^(kepada\s+)?yth\.?\b/i.test(cleaned)) {
-          return cleaned.replace(/^yth\.?\b/i, "Yth.");
-        }
-        return `Yth. ${cleaned}`;
-      };
-
-      const formatGuestLabel = (raw) => {
-        if (!raw) return "Kepada Yth. Bapak/Ibu/Saudara/i";
-        if (/^(kepada\s+)?yth\.?\b/i.test(raw)) {
-          return raw.replace(/^yth\.?\b/i, "Yth.");
-        }
-        return `Yth. ${raw}`;
-      };
-
+      // Sistem awal: baca ?to= langsung, tanpa dobel Yth.
       const params = new URLSearchParams(location.search);
-      const guestParam = (params.get("to") || "").trim();
-      const guestLabel = formatGuestLabel(guestParam);
-      const cleanGuestSeed = guestParam.replace(/^(kepada\s+)?yth\.?\s*/i, "").trim();
+      const rawTo = (params.get("to") || "").trim();
+      const guestLabel = rawTo
+        ? (/^(kepada\s+)?yth\.?\b/i.test(rawTo) ? rawTo : `Yth. ${rawTo}`)
+        : "Kepada Yth. Bapak/Ibu/Saudara/i";
 
       document.getElementById("curtainGuest").textContent = guestLabel;
       document.getElementById("heroGuest").textContent = guestLabel;
-      if (guestParam) {
-        document.getElementById("guestName").value = cleanGuestSeed || guestParam;
+
+      const cleanGuest = rawTo.replace(/^(kepada\s+)?yth\.?\s*/i, "").trim();
+      if (cleanGuest) {
+        document.getElementById("guestName").value = cleanGuest;
       }
 
-      // Mode host tersembunyi: tombol internal hanya muncul di ?admin=1 atau #host
-      const isHostMode = params.get("admin") === "1" || location.hash === "#host";
+      // Tombol Salin Link Tamu hanya muncul untuk admin (?admin=1 atau #host)
+      const isAdmin = params.get("admin") === "1" || location.hash === "#host";
+      const copyInviteBtn = document.getElementById("copyInviteBtn");
+      if (copyInviteBtn && !isAdmin) {
+        copyInviteBtn.style.display = "none";
+      }
 
-      ["copyInviteBtn", "copyRsvpWa"].forEach((id) => {
-        const btn = document.getElementById(id);
-        if (btn && !isHostMode) {
-          btn.style.display = "none";
-        }
-      });
-
-      document.getElementById("copyInviteBtn")?.addEventListener("click", async () => {
-        const rawInput = prompt(
-          "Masukkan nama tamu untuk link undangan:",
-          cleanGuestSeed || "Krisna & Keluarga"
-        );
-        if (rawInput === null) return;
-
-        const formattedGuest = normalizeGuestToParam(rawInput);
-        if (!formattedGuest) {
-          showToast("Nama tamu tidak boleh kosong");
-          return;
-        }
-
+      copyInviteBtn?.addEventListener("click", async () => {
+        const input = prompt("Masukkan nama tamu (contoh: Krisna & Keluarga):", cleanGuest || "Krisna & Keluarga");
+        if (input === null) return;
+        const nama = input.trim();
+        if (!nama) return showToast("Nama tamu kosong");
+        const formatted = /^(kepada\s+)?yth\.?\b/i.test(nama) ? nama : `Yth. ${nama}`;
         const url = new URL(location.href);
-        url.searchParams.set("to", formattedGuest);
+        url.searchParams.set("to", formatted);
         await copyText(url.toString());
-        showToast(`Link "${formattedGuest}" disalin`);
+        showToast(`Link "${formatted}" disalin`);
       });
 
+      // Curtain & dock
+      const curtain = document.getElementById("curtain");
+      const dock = document.getElementById("dock");
+      document.getElementById("enterBtn")?.addEventListener("click", () => {
+        curtain.classList.add("open");
+        document.body.classList.remove("locked");
+        dock.classList.add("show");
+      });
+
+      // Audio
       let audioCtx = null, chimeTimer = null, audioOn = false;
       const audioBtn = document.getElementById("audioBtn");
-      const playSoftNote = () => {
-        if (!audioCtx) return;
-        const notes = [261.63, 293.66, 392.0, 440.0, 523.25];
-        const freq = notes[Math.floor(Math.random() * notes.length)];
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "sine";
-        osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 0.6);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.4);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 3.5);
-      };
       audioBtn?.addEventListener("click", async () => {
         if (!audioOn) {
           audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
           await audioCtx.resume();
           audioOn = true;
-          playSoftNote();
-          chimeTimer = setInterval(playSoftNote, 3600);
+          const play = () => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = [261.63, 293.66, 392.0, 440.0, 523.25][Math.floor(Math.random() * 5)];
+            gain.gain.setValueAtTime(0.0001, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.025, audioCtx.currentTime + 0.6);
+            gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 3.4);
+            osc.connect(gain).connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 3.5);
+          };
+          play();
+          chimeTimer = setInterval(play, 3600);
           audioBtn.textContent = "♪ Musik: On";
-          audioBtn.setAttribute("aria-pressed", "true");
         } else {
           clearInterval(chimeTimer);
           audioOn = false;
           audioBtn.textContent = "♪ Musik: Off";
-          audioBtn.setAttribute("aria-pressed", "false");
         }
       });
 
-      const curtain = document.getElementById("curtain");
-      const enterBtn = document.getElementById("enterBtn");
-      const dock = document.getElementById("dock");
-      enterBtn?.addEventListener("click", () => {
-        curtain.classList.add("open");
-        document.body.classList.remove("locked");
-        requestAnimationFrame(() => document.body.classList.add("unlocked"));
-        setTimeout(() => dock.classList.add("show"), 320);
-      });
-
-      document.querySelectorAll("[data-map-target]").forEach((el) => {
-        el.addEventListener("click", (e) => {
-          const box = document.getElementById(el.getAttribute("data-map-target"));
-          const section = document.getElementById("location");
-          if (!box || !section) return;
-          e.preventDefault();
-          document.querySelectorAll(".venue-box").forEach((v) => v.classList.remove("focused"));
-          box.classList.add("focused");
-          (window.innerWidth <= 860 ? box : section).scrollIntoView({ behavior: "smooth", block: "start" });
-          setTimeout(() => box.classList.remove("focused"), 2600);
-        });
-      });
-
+      // ICS
       document.querySelectorAll("[data-ics]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const isAdat = btn.getAttribute("data-ics") === "adat";
@@ -1042,138 +745,71 @@
             `DTSTART:${isAdat ? "20270108T010000Z" : "20270109T040000Z"}`,
             `DTEND:${isAdat ? "20270108T060000Z" : "20270109T080000Z"}`,
             `SUMMARY:Pawiwahan Nadia & Kevin — ${isAdat ? "Adat" : "Resepsi"}`,
-            `LOCATION:${isAdat ? "Komp. Pura No. 11, Jl. Kinibalu, Palangka Raya" : "Aula Pura Pitamaha, Jl. Kinibalu, Palangka Raya"}`,
             "END:VEVENT", "END:VCALENDAR"
           ].join("\r\n");
           const a = document.createElement("a");
           a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
           a.download = `nadia-kevin-${isAdat ? "adat" : "resepsi"}.ics`;
           a.click();
-          showToast("File kalender (.ics) diunduh");
+          showToast("Kalender (.ics) diunduh");
         });
       });
 
-      const galleryItems = Array.from(document.querySelectorAll(".gallery-item"));
+      // Gallery filter & lightbox
+      const items = Array.from(document.querySelectorAll(".gallery-item"));
       document.querySelectorAll(".filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
           document.querySelectorAll(".filter-btn").forEach((b) => b.classList.remove("active"));
           btn.classList.add("active");
           const f = btn.dataset.filter;
-          galleryItems.forEach((item) => {
-            const show = f === "all" || item.dataset.cat === f;
-            item.classList.toggle("hidden", !show);
-            item.style.transform = f === "all" ? "" : "none";
-          });
+          items.forEach((el) => el.classList.toggle("hidden", f !== "all" && el.dataset.cat !== f));
         });
       });
 
       const lightbox = document.getElementById("lightbox");
       const lightboxImg = document.getElementById("lightboxImg");
       const lightboxCaption = document.getElementById("lightboxCaption");
-      let activeIndex = 0;
-      const visibleItems = () => galleryItems.filter((el) => !el.classList.contains("hidden"));
-      const renderLightbox = (index) => {
-        const list = visibleItems();
+      let idx = 0;
+      const visible = () => items.filter((el) => !el.classList.contains("hidden"));
+      const openBox = (i) => {
+        const list = visible();
         if (!list.length) return;
-        activeIndex = ((index % list.length) + list.length) % list.length;
-        const img = list[activeIndex].querySelector("img");
+        idx = ((i % list.length) + list.length) % list.length;
+        const img = list[idx].querySelector("img");
         lightboxImg.src = img.src;
-        lightboxImg.alt = img.alt;
-        lightboxCaption.textContent = `${activeIndex + 1} / ${list.length} · ${img.alt}`;
+        lightboxCaption.textContent = `${idx + 1} / ${list.length} · ${img.alt}`;
+        lightbox.classList.add("open");
       };
-      galleryItems.forEach((item) => {
-        item.addEventListener("click", () => {
-          const list = visibleItems();
-          renderLightbox(list.indexOf(item));
-          lightbox.classList.add("open");
-        });
-      });
-      const closeLightbox = () => lightbox.classList.remove("open");
-      document.getElementById("lightboxClose")?.addEventListener("click", closeLightbox);
-      document.getElementById("lightboxPrev")?.addEventListener("click", () => renderLightbox(activeIndex - 1));
-      document.getElementById("lightboxNext")?.addEventListener("click", () => renderLightbox(activeIndex + 1));
-      lightbox?.addEventListener("click", (e) => { if (e.target === lightbox) closeLightbox(); });
-      document.addEventListener("keydown", (e) => {
-        if (!lightbox?.classList.contains("open")) return;
-        if (e.key === "Escape") closeLightbox();
-        if (e.key === "ArrowLeft") renderLightbox(activeIndex - 1);
-        if (e.key === "ArrowRight") renderLightbox(activeIndex + 1);
-      });
+      items.forEach((el) => el.addEventListener("click", () => openBox(visible().indexOf(el))));
+      document.getElementById("lightboxClose")?.addEventListener("click", () => lightbox.classList.remove("open"));
+      document.getElementById("lightboxPrev")?.addEventListener("click", () => openBox(idx - 1));
+      document.getElementById("lightboxNext")?.addEventListener("click", () => openBox(idx + 1));
 
+      // RSVP lokal (tanpa Apps Script / fetch eksternal)
+      const STORAGE_KEY = "pawiwahan_nk_wishes_v1";
       const wishFeed = document.getElementById("wishFeed");
-      const loadLocalWishes = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-      const saveLocalWish = (entry) => {
-        const list = loadLocalWishes();
-        list.unshift(entry);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+      const loadWishes = () => JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      const renderWishes = () => {
+        const list = loadWishes();
+        wishFeed.innerHTML = list.length
+          ? list.map((w) => `<div class="wish-item"><strong>${w.name}</strong><span>${w.session} · ${w.pax} tamu</span><p>${w.note}</p></div>`).join("")
+          : `<p class="sans" style="font-size:12.5px;color:var(--muted);">Belum ada ucapan tersimpan di perangkat ini.</p>`;
       };
+      renderWishes();
 
-      const renderWishes = (items) => {
-        wishFeed.innerHTML = items && items.length
-          ? items.map((w) => `
-              <div class="wish-item">
-                <strong>${escapeHtml(w.name)}</strong>
-                <span>${escapeHtml(w.session)} · ${escapeHtml(w.pax)} tamu</span>
-                <p>${escapeHtml(w.note)}</p>
-              </div>
-            `).join("")
-          : `<p class="sans" style="font-size:12.5px;color:var(--muted);">Belum ada ucapan tersimpan.</p>`;
-      };
-
-      const hasSheetsUrl = RSVP_WEB_APP_URL.includes("/exec") && !RSVP_WEB_APP_URL.includes("GANTI_DENGAN");
-      const syncWishesFromSheets = async () => {
-        renderWishes(loadLocalWishes());
-        if (!hasSheetsUrl) return;
-        try {
-          const res = await fetch(`${RSVP_WEB_APP_URL}?t=${Date.now()}`, { cache: "no-store" });
-          const data = await res.json();
-          if (data.ok && Array.isArray(data.items)) {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(data.items.slice(0, 30)));
-            renderWishes(data.items);
-          }
-        } catch {
-          // Tetap tampilkan cache lokal bila offline
-        }
-      };
-      syncWishesFromSheets();
-
-      document.getElementById("rsvpForm")?.addEventListener("submit", async (e) => {
+      document.getElementById("rsvpForm")?.addEventListener("submit", (e) => {
         e.preventDefault();
-        const submitBtn = e.target.querySelector('button[type="submit"]');
-        const entry = {
-          guestParam,
-          name: document.getElementById("guestName").value.trim(),
-          session: document.getElementById("guestSession").value,
-          pax: document.getElementById("guestPax").value,
-          note: document.getElementById("guestNote").value.trim() || "Selamat menempuh hidup baru."
-        };
-
-        saveLocalWish(entry);
-        renderWishes(loadLocalWishes());
-
-        if (hasSheetsUrl) {
-          if (submitBtn) submitBtn.disabled = true;
-          try {
-            await fetch(RSVP_WEB_APP_URL, {
-              method: "POST",
-              headers: { "Content-Type": "text/plain;charset=utf-8" },
-              body: JSON.stringify(entry)
-            });
-            await syncWishesFromSheets();
-            showToast("Ucapan & RSVP tersimpan di Google Sheets");
-          } catch {
-            showToast("Tersimpan lokal (gagal sinkron ke Sheets)");
-          } finally {
-            if (submitBtn) submitBtn.disabled = false;
-          }
-        } else {
-          showToast("Ucapan tersimpan lokal (isi URL Web App dulu)");
-        }
-
+        const name = document.getElementById("guestName").value.trim();
+        const session = document.getElementById("guestSession").value;
+        const pax = document.getElementById("guestPax").value;
+        const note = document.getElementById("guestNote").value.trim() || "Selamat menempuh hidup baru.";
+        const list = loadWishes();
+        list.unshift({ name, session, pax, note });
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 30)));
+        renderWishes();
         e.target.reset();
-        if (guestParam) {
-          document.getElementById("guestName").value = cleanGuestSeed || guestParam;
-        }
+        if (cleanGuest) document.getElementById("guestName").value = cleanGuest;
+        showToast("Ucapan tersimpan");
       });
 
       document.getElementById("copyRsvpWa")?.addEventListener("click", async () => {
@@ -1181,8 +817,7 @@
         const session = document.getElementById("guestSession").value;
         const pax = document.getElementById("guestPax").value;
         const note = document.getElementById("guestNote").value.trim();
-        const text = `Halo Nadia & Kevin, saya ${name} (${session}, ${pax} tamu). ${note}`;
-        await copyText(text);
+        await copyText(`Halo Nadia & Kevin, saya ${name} (${session}, ${pax} tamu). ${note}`);
         showToast("Format WA disalin");
       });
 
@@ -1193,7 +828,6 @@
         });
       });
 
-      document.querySelectorAll(".witness-list li").forEach((li, idx) => li.style.setProperty("--i", idx));
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) { entry.target.classList.add("in"); io.unobserve(entry.target); }
@@ -1201,32 +835,10 @@
       }, { threshold: 0.12 });
       document.querySelectorAll(".reveal, .witness-col").forEach((el) => io.observe(el));
 
-      const invitationEl = document.getElementById("invitation");
-      const eventEl = document.getElementById("event");
-      const navLinks = Array.from(document.querySelectorAll(".dock a"));
-      const sections = navLinks.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
-
-      const onScroll = () => {
+      window.addEventListener("scroll", () => {
         const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
         document.documentElement.style.setProperty("--scroll", (window.scrollY / max).toFixed(4));
         if (window.scrollY > 240) dock.classList.add("show");
-        document.body.classList.toggle("ambient-active", window.scrollY + window.innerHeight * 0.65 >= (invitationEl?.offsetTop || 0));
-        const evRect = eventEl?.getBoundingClientRect();
-        document.body.classList.toggle("on-moss", Boolean(evRect && evRect.top < window.innerHeight * 0.75 && evRect.bottom > window.innerHeight * 0.25));
-
-        const pos = window.scrollY + window.innerHeight * 0.35;
-        let currentId = sections[0]?.id;
-        sections.forEach((sec) => { if (sec.offsetTop <= pos) currentId = sec.id; });
-        navLinks.forEach((a) => a.classList.toggle("active", a.getAttribute("href") === `#${currentId}`));
-      };
-      window.addEventListener("scroll", onScroll, { passive: true });
-      onScroll();
-
-      window.addEventListener("pointermove", (e) => {
-        const nx = (e.clientX / window.innerWidth - 0.5) * 16;
-        const ny = (e.clientY / window.innerHeight - 0.5) * 16;
-        document.documentElement.style.setProperty("--mx", `${nx.toFixed(1)}px`);
-        document.documentElement.style.setProperty("--my", `${ny.toFixed(1)}px`);
       }, { passive: true });
     });
   </script>
