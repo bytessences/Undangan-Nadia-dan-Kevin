@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f7f4ee" />
+  <title>The Wedding of Kevin & Nadia</title>
+  <style>
+    :root {
+      --paper: #f7f4ee;
+      --ink: #292824;
+      --muted: #77736b;
+      --accent: #a78b62;
+      --line: #e4ded3;
+      --white: #fffefa;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: var(--paper); color: var(--ink);
+      font-family: Georgia, "Times New Roman", serif; line-height: 1.7;
+    }
+    .sans { font-family: Arial, Helvetica, sans-serif; }
+
+    /* Animasi awal cover */
+    @keyframes heroZoom {
+      from { transform: scale(1); }
+      to   { transform: scale(1.06); }
+    }
+    @keyframes fadeUpSoft {
+      from {
+        opacity: 0;
+        transform: translateY(18px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    @keyframes ringDrift {
+      0%, 100% { transform: translate(0, 0); }
+      50%      { transform: translate(10px, -12px); }
+    }
+
+    .cover {
+      min-height: 100svh; display: grid; place-items: center; text-align: center;
+      padding: 34px 22px; position: relative; overflow: hidden;
+      background: linear-gradient(145deg, #f7f4ee, #eee8dc);
+    }
+    .cover:before, .cover:after {
+      content: ""; position: absolute; width: 240px; height: 240px;
+      border: 1px solid rgba(167,139,98,.35); border-radius: 50%;
+      animation: ringDrift 10s ease-in-out infinite;
+    }
+    .cover:before { top: -135px; left: -105px; }
+    .cover:after { bottom: -145px; right: -105px; animation-direction: reverse; }
+    .cover-inner { max-width: 560px; position: relative; z-index: 1; }
+    .eyebrow { text-transform: uppercase; letter-spacing: .25em; font: 11px Arial,sans-serif; color: var(--accent); }
+    h1 { font-size: clamp(42px, 9vw, 76px); line-height: 1.08; font-weight: 400; margin: 22px 0 14px; }
+    .amp { color: var(--accent); font-style: italic; }
+    .date-line { color: var(--muted); font: 12px Arial,sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .cover-photo {
+      width: min(68vw, 260px); aspect-ratio: 4/5; object-fit: cover; display: block;
+      margin: 28px auto; border-radius: 140px 140px 8px 8px; background: #e3ddd1;
+      animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    .hero-animate {
+      opacity: 0;
+      animation: fadeUpSoft 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .hero-delay-1 { animation-delay: 0.15s; }
+    .hero-delay-2 { animation-delay: 0.35s; }
+
+    /* Reveal saat scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .guest-list li.reveal {
+      transition-delay: calc(var(--i, 0) * 70ms);
+    }
+
+    .btn {
+      display: inline-block; border: 1px solid var(--accent); color: var(--ink);
+      padding: 11px 22px; text-decoration: none; font: 12px Arial,sans-serif;
+      letter-spacing: .12em; text-transform: uppercase;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+      background: transparent; cursor: pointer;
+    }
+    .btn:hover { background: var(--ink); color: var(--white); border-color: var(--ink); }
+    .btn:active { transform: scale(0.97); }
+
+    section { padding: 76px 22px; }
+    .wrap { width: min(100%, 760px); margin: 0 auto; text-align: center; }
+    .section-label { color: var(--accent); font: 11px Arial,sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    h2 { font-size: clamp(30px, 6vw, 43px); font-weight: 400; line-height: 1.2; margin: 12px 0 20px; }
+    p { margin: 10px auto; max-width: 620px; }
+    .muted { color: var(--muted); }
+
+    .mantra-pembuka {
+      margin: 1.5rem auto;
+      max-width: 540px;
+      text-align: center;
+    }
+    .mantra-latin {
+      font-style: italic;
+      font-size: 0.92rem;
+      opacity: 0.85;
+      margin-bottom: 0.5rem;
+    }
+    .mantra-arti {
+      font-size: 0.9rem;
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .couple { display: grid; grid-template-columns: 1fr auto 1fr; gap: 18px; align-items: center; margin-top: 34px; }
+    .person { padding: 20px 10px; }
+    .person h3 { font-size: 25px; font-weight: 400; margin: 8px 0 2px; }
+    .person small { color: var(--muted); font: 11px Arial,sans-serif; }
+    .heart { color: var(--accent); font-size: 26px; }
+    .soft { background: var(--white); }
+    .event-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 16px; margin-top: 32px; text-align: left; }
+    .event-card { border: 1px solid var(--line); padding: 24px; background: #fffefa; }
+    .event-card h3 { font-weight: 400; font-size: 23px; margin: 0 0 12px; }
+    .event-card p { font: 13px/1.8 Arial,sans-serif; color: var(--muted); margin: 5px 0; }
+    .countdown { display: flex; justify-content: center; gap: clamp(12px,4vw,32px); margin: 28px 0 0; }
+    .countdown strong { display: block; font-size: 32px; font-weight: 400; }
+    .countdown span { color: var(--muted); font: 10px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .mapbox { border: 1px solid var(--line); padding: 25px; margin-top: 25px; background: var(--white); }
+
+    .turut-mengundang {
+      text-align: center;
+      padding: 2.5rem 1.25rem;
+    }
+    .turut-mengundang .eyebrow {
+      letter-spacing: 0.18em;
+      font-size: 0.8rem;
+      margin-bottom: 1.5rem;
+    }
+    .turut-mengundang-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2rem;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    .turut-mengundang-col h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+    }
+    .guest-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .guest-list li {
+      padding: 0.3rem 0;
+    }
+
+    footer { padding: 52px 22px; text-align: center; background: #eee8dc; }
+    footer h2 { margin-bottom: 8px; }
+    .tiny { font: 10px Arial,sans-serif; color: var(--muted); letter-spacing: .12em; }
+
+    @media (max-width: 640px) {
+      .turut-mengundang-grid {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+    }
+    @media (max-width: 560px) {
+      section { padding: 60px 20px; }
+      .couple { grid-template-columns: 1fr; gap: 0; }
+      .heart { line-height: 1; }
+      .event-grid { grid-template-columns: 1fr; }
+      .event-card { text-align: center; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .cover:before, .cover:after, .cover-photo, .hero-animate, .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover" id="home">
+    <div class="cover-inner">
+      <div class="eyebrow hero-animate">The Wedding Celebration</div>
+      <h1 class="hero-animate hero-delay-1">Nadia <span class="amp">&</span><br>Kevin</h1>
+      <div class="date-line"></div>
+      <img class="cover-photo" src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=85" alt="Foto ilustrasi pernikahan" />
+      <p class="muted hero-animate hero-delay-2">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <a class="btn hero-animate hero-delay-2" href="#invitation">Buka Undangan</a>
+    </div>
+  </header>
+
+  <main>
+    <section id="invitation">
+      <div class="wrap">
+        <div class="section-label reveal">Dengan penuh kebahagiaan</div>
+        <h2 class="reveal">Om Swastyastu</h2>
+        <p class="reveal">
+          Dengan memohon anugerah Ida Sang Hyang Widhi Wasa, kami bermaksud
+          mengundang Bapak/Ibu/Saudara/i untuk hadir pada hari bahagia pernikahan kami.
+        </p>
+        <blockquote class="mantra-pembuka reveal">
+          <p class="mantra-latin">
+            Om iha iwa stam ma wi yaustam wiswam ayur wyasnutam kridantau putrair
+            naptrbhih modamanau swe grhe
+          </p>
+          <p class="mantra-arti">
+            “Wahai Hyang Widhi Wasa, anugerahkanlah kepada pasangan pengantin ini
+            kebahagiaan, keduanya tiada terpisahkan dan panjang umur. Semoga pengantin
+            ini dianugerahkan putra dan cucu yang memberikan penghiburan, tinggal di
+            rumah yang penuh kegembiraan.”
+          </p>
+        </blockquote>
+        <div class="couple reveal">
+          <div class="person">
+            <h3>Ni Putu Nadia Dewi Maheswari</h3>
+            <small>Putri Pertama dari I Made Suwarnaya & Ibu Ni Wayan Astini</small>
+          </div>
+          <div class="heart">&</div>
+          <div class="person">
+            <h3>Kevin Abelino</h3>
+            <small>Putra kedua dari Frans Yacobtulus & Almarhum Nitayati</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="soft" id="event">
+      <div class="wrap">
+        <div class="section-label reveal">Save the date</div>
+        <h2 class="reveal">Waktu & Tempat</h2>
+        <p class="muted reveal">Merupakan kebahagiaan bagi kami apabila Anda berkenan hadir.</p>
+        <div class="event-grid">
+          <article class="event-card reveal">
+            <h3>Adat</h3>
+            <p>Jumat, 08 Januari 2027</p>
+            <p>08.00 – Selesai</p>
+            <p>Lokasi acara, Jl. Kinibalu, Komp. Pura No.11</p>
+          </article>
+          <article class="event-card reveal">
+            <h3>Resepsi</h3>
+            <p>Sabtu, 09 Januari 2027</p>
+            <p>11.00 – 15.00 WIB</p>
+            <p>Lokasi acara, Jl. Kinibalu, Aula Pura Pitamaha</p>
+          </article>
+        </div>
+        <div class="countdown reveal" aria-label="Hitung mundur">
+          <div><strong id="days">--</strong><span>Hari</span></div>
+          <div><strong id="hours">--</strong><span>Jam</span></div>
+          <div><strong id="minutes">--</strong><span>Menit</span></div>
+          <div><strong id="seconds">--</strong><span>Detik</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="location">
+      <div class="wrap">
+        <div class="section-label reveal">Lokasi acara</div>
+        <h2 class="reveal">Dengan senang hati kami menanti kehadiran Anda</h2>
+        <div class="mapbox reveal">
+          <p><strong>AULA PURA PITAMAHA</strong></p>
+          <p class="muted">Alamat lengkap lokasi pernikahan</p>
+          <a class="btn" href="https://maps.app.goo.gl/NqC3rLuENZu1sjuG7?g_st=iw" target="_blank" rel="noopener">Buka Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="turut-mengundang" class="turut-mengundang">
+      <p class="eyebrow reveal">TURUT MENGUNDANG</p>
+
+      <div class="turut-mengundang-grid">
+        <div class="turut-mengundang-col reveal">
+          <h3>Pihak Perempuan</h3>
+          <ul class="guest-list">
+            <li class="reveal">I Made Putrawan</li>
+            <li class="reveal">Pinandita I Nyoman Kira Wirawan</li>
+            <li class="reveal">Pinandita I Nyoman Karya</li>
+            <li class="reveal">Pinandita I Made Sadra</li>
+            <li class="reveal">Pinandita I Nyoman Surasana</li>
+            <li class="reveal">I Wayan Swastika</li>
+          </ul>
+        </div>
+
+        <div class="turut-mengundang-col reveal">
+          <h3>Pihak Laki-Laki</h3>
+          <ul class="guest-list">
+            <li class="reveal">Organsastra</li>
+            <li class="reveal">Batmanto</li>
+            <li class="reveal">Ben Gamaliel</li>
+            <li class="reveal">Bina Satrianto</li>
+            <li class="reveal">Berry Jenson</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="section-label reveal">Terima kasih</div>
+    <h2 class="reveal">Nadia <span class="amp">&</span> Kevin</h2>
+    <p class="muted reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami atas kehadiran serta doa restu Anda.</p>
+    <div class="tiny reveal">OMNE INITIUM NOVUM EST · SETIAP AWAL ADALAH HAL BARU</div>
+    <div class="tiny reveal">Om Shanti Shanti Shanti Om</div>
+  </footer>
+
+  <script>
+    // Ganti tanggal acara di bawah (catatan: di teks tertulis 08 Januari 2027)
+    const weddingDate = new Date("2027-02-20T08:00:00+07:00").getTime();
+    function updateCountdown() {
+      const distance = weddingDate - Date.now();
+      const values = distance > 0 ? [
+        Math.floor(distance / 86400000),
+        Math.floor((distance % 86400000) / 3600000),
+        Math.floor((distance % 3600000) / 60000),
+        Math.floor((distance % 60000) / 1000)
+      ] : [0,0,0,0];
+      ["days","hours","minutes","seconds"].forEach((id,i) => {
+        document.getElementById(id).textContent = String(values[i]).padStart(2,"0");
+      });
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    document.addEventListener("DOMContentLoaded", () => {
+      document.querySelectorAll(".guest-list li").forEach((item, idx) => {
+        item.style.setProperty("--i", idx);
+      });
+
+      const targets = Array.from(document.querySelectorAll(".reveal"));
+      if (!targets.length) return;
+
+      const showInView = () => {
+        const vh = window.innerHeight || document.documentElement.clientHeight;
+        targets.forEach((el) => {
+          if (el.classList.contains("is-visible")) return;
+          const rect = el.getBoundingClientRect();
+          if (rect.top < vh * 0.94 && rect.bottom > 0) {
+            el.classList.add("is-visible");
+          }
+        });
+      };
+
+      if ("IntersectionObserver" in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.05, rootMargin: "0px 0px -10px 0px" }
+        );
+        targets.forEach((el) => observer.observe(el));
+      }
+
+      showInView();
+      window.addEventListener("scroll", showInView, { passive: true });
+      window.addEventListener("resize", showInView, { passive: true });
+    });
+  </script>
+</body>
+</html>
