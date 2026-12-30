@@ -221,6 +221,18 @@
       color: var(--sage-deep);
       font-size: 12px;
       word-break: break-all;
+      margin-bottom: 10px;
+    }
+    .owner-wa-preview {
+      width: 100%;
+      min-height: 82px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(65, 82, 67, 0.2);
+      background: #ffffff;
+      color: var(--ink);
+      font: 400 12px/1.55 "Plus Jakarta Sans", sans-serif;
+      resize: vertical;
       margin-bottom: 14px;
     }
     .owner-actions {
@@ -239,9 +251,16 @@
       letter-spacing: 0.16em;
       text-transform: uppercase;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
     .owner-btn.secondary {
       background: var(--sage-deep);
+    }
+    .owner-btn.wa {
+      background: #1f7a4c;
     }
 
     /* Cover full-screen overlay */
@@ -796,8 +815,7 @@
   <div class="rail" aria-hidden="true"></div>
 
   <div class="floating-dock" aria-label="Kontrol melayang">
-    <div class="floating-group">
-          </div>
+    <div class="floating-group"></div>
 
     <div class="floating-group">
       <button class="floating-circle" id="scrollTopBtn" type="button" aria-label="Kembali ke atas">
@@ -815,28 +833,30 @@
 
   <!-- Generator Link Khusus Tamu (Owner: tambahkan ?owner=1 di URL atau tekan Ctrl+Alt+G) -->
   <div class="owner-modal" id="ownerModal" role="dialog" aria-modal="true" aria-label="Generator Undangan Khusus Tamu">
-    <div class="owner-card">
+    <form class="owner-card" id="ownerForm">
       <div class="owner-head">
         <h3>Generator Link Tamu</h3>
         <button class="owner-close" id="ownerClose" type="button" aria-label="Tutup">×</button>
       </div>
-      <label class="owner-label" for="ownerGuestInput">Nama Tamu</label>
-      <input class="owner-input" id="ownerGuestInput" type="text" placeholder="Contoh: Budi Santoso & Keluarga" />
+      <label class="owner-label" for="ownerGuestInput">Nama Tamu (tekan Enter untuk buka tab baru & salin teks WA)</label>
+      <input class="owner-input" id="ownerGuestInput" type="text" placeholder="Contoh: Budi Santoso & Keluarga" required />
       <label class="owner-label">Link Khusus Tamu</label>
       <div class="owner-link-box" id="ownerLinkBox"></div>
+      <label class="owner-label" for="ownerWaPreview">Teks Siap Kirim WhatsApp</label>
+      <textarea class="owner-wa-preview" id="ownerWaPreview" readonly></textarea>
       <div class="owner-actions">
-        <button class="owner-btn" id="ownerCopyLink" type="button">Salin Link</button>
+        <button class="owner-btn" id="ownerSubmitBtn" type="submit">Buat & Buka Tab</button>
         <button class="owner-btn secondary" id="ownerCopyMsg" type="button">Salin Teks WA</button>
-        <button class="owner-btn" id="ownerOpenGuest" type="button">Buka Link</button>
+        <a class="owner-btn wa" id="ownerWaLink" href="https://wa.me/" target="_blank" rel="noopener">Buka WA</a>
       </div>
-    </div>
+    </form>
   </div>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <div class="curtain" id="curtain" role="dialog" aria-label="Cover Undangan">
     <div class="invite-card">
-      
+      <p class="invite-guest" id="curtainGuest">Kepada Yth. Nama Undangan</p>
       <h2 class="invite-names">Nadia <em>&</em> Kevin</h2>
       <div class="curtain-actions">
         <button class="curtain-btn-botanical" id="enterBtn" type="button">
@@ -851,7 +871,7 @@
     <div class="hero-vignette" aria-hidden="true"></div>
 
     <div class="hero-top">
-      <div class="hero-kicker">Pawiwahan</div>
+      <div class="hero-kicker">Adat & Pawiwahan</div>
       <h1 class="hero-title">Nadia <em>&</em> Kevin</h1>
       <div class="hero-date">Jumat – Sabtu, 08 – 09 Januari 2027</div>
     </div>
@@ -925,7 +945,7 @@
               <p class="couple-parent-line"><strong>I Made Suwarnaya</strong></p>
               <p class="couple-parent-and">dan</p>
               <p class="couple-parent-line"><strong>Ni Wayan Astini</strong></p>
-              <p class="couple-origin">Jl. Kinibalu, Palangka, Kota Palangka Raya</p>
+              <p class="couple-origin">Jl. Kinibalu, Palangka, Jekan Raya Kota Palangka Raya</p>
               <a class="couple-ig" href="#" aria-label="Instagram Nadia">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="3" width="18" height="18" rx="5"></rect>
@@ -942,8 +962,8 @@
               <p class="couple-parent-line">Putra kedua dari pasangan</p>
               <p class="couple-parent-line"><strong>Frans Yacobtulus</strong></p>
               <p class="couple-parent-and">dan</p>
-              <p class="couple-parent-line"><strong>Almarhum Nitayati</strong></p>
-              <p class="couple-origin">Kota Palangka Raya, Kalimantan Tengah</p>
+              <p class="couple-parent-line"><strong>Nitayati, Almh.</strong></p>
+              <p class="couple-origin">Jl. Kutilang, Palangka, Jekan Raya, Kalimantan Tengah</p>
               <a class="couple-ig" href="#" aria-label="Instagram Kevin">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
                   <rect x="3" y="3" width="18" height="18" rx="5"></rect>
@@ -1001,7 +1021,10 @@
       <div class="save-date-inner">
         <p class="save-date-kicker">SAVE OUR DATE</p>
         <h2 class="save-date-names">Nadia <em>&</em> Kevin</h2>
-        <p class="save-date-meta">Adat & Resepsi · Jum'at–Sabtu, 08–09 Januari 2027 · 08.00 WIB – Selesai</p>
+       
+        <p class="save-date-meta">Adat · Jum'at, 08 Januari 2027 · 08.00 WIB – Selesai</p>
+       
+        <p class="save-date-meta">Resepsi · Sabtu, 09 Januari 2027 · 11.00 WIB – Selesai</p>
 
         <hr class="save-date-rule" />
 
@@ -1271,19 +1294,29 @@
 
       /* Owner Guest Link Generator */
       const ownerModal = document.getElementById("ownerModal");
+      const ownerForm = document.getElementById("ownerForm");
       const ownerGuestInput = document.getElementById("ownerGuestInput");
       const ownerLinkBox = document.getElementById("ownerLinkBox");
+      const ownerWaPreview = document.getElementById("ownerWaPreview");
+      const ownerWaLink = document.getElementById("ownerWaLink");
+
       const buildGuestUrl = (name) => {
         const base = `${location.origin && location.origin !== "null" ? location.origin : ""}${location.pathname}`;
         const clean = (name || "").trim();
         if (!clean) return base;
         return `${base}?kepada=${encodeURIComponent(clean)}`;
       };
+      const buildWaMessage = (name, url) => {
+        const clean = (name || "").trim() || "Nama Undangan";
+        return `Om Swastyastu,\nKepada Yth. ${clean}\n\nDengan penuh kebahagiaan kami mengundang Anda pada Pawiwahan Nadia & Kevin (08–09 Januari 2027).\n\nBuka undangan:\n${url}`;
+      };
       const syncOwnerPreview = () => {
         const val = ownerGuestInput?.value || "";
         const url = buildGuestUrl(val);
+        const msg = buildWaMessage(val, url);
         if (ownerLinkBox) ownerLinkBox.textContent = url;
-        applyGuestName(val);
+        if (ownerWaPreview) ownerWaPreview.value = msg;
+        if (ownerWaLink) ownerWaLink.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
       };
       const openOwnerModal = () => {
         if (!ownerModal) return;
@@ -1309,38 +1342,29 @@
       ownerGuestInput?.addEventListener("input", syncOwnerPreview);
       document.getElementById("ownerClose")?.addEventListener("click", closeOwnerModal);
       ownerModal?.addEventListener("click", (e) => { if (e.target === ownerModal) closeOwnerModal(); });
-      document.getElementById("ownerCopyLink")?.addEventListener("click", async () => {
-        const url = buildGuestUrl(ownerGuestInput?.value || "");
-        await copyText(url);
-        showToast("Link khusus tamu disalin");
+
+      ownerForm?.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const name = (ownerGuestInput?.value || "").trim();
+        if (!name) return;
+        const url = buildGuestUrl(name);
+        const msg = buildWaMessage(name, url);
+        syncOwnerPreview();
+        await copyText(msg);
+        window.open(url, "_blank", "noopener");
+        showToast("Tab baru dibuka & teks WA disalin");
       });
+
       document.getElementById("ownerCopyMsg")?.addEventListener("click", async () => {
         const name = (ownerGuestInput?.value || "").trim() || "Nama Undangan";
         const url = buildGuestUrl(name);
-        const msg = `Om Swastyastu,\nKepada Yth. ${name}\n\nDengan penuh kebahagiaan kami mengundang Anda pada acara Pawiwahan Nadia & Kevin:\n${url}`;
+        const msg = buildWaMessage(name, url);
         await copyText(msg);
         showToast("Teks undangan WA disalin");
       });
-      document.getElementById("ownerOpenGuest")?.addEventListener("click", () => {
-        const url = buildGuestUrl(ownerGuestInput?.value || "");
-        window.open(url, "_blank", "noopener");
-      });
 
-      const bookmarkBtn = document.getElementById("bookmarkBtn");
-      const BOOKMARK_KEY = "pawiwahan_nk_bookmarked";
-      const syncBookmark = () => {
-        const saved = localStorage.getItem(BOOKMARK_KEY) === "1";
-        bookmarkBtn?.setAttribute("aria-pressed", String(saved));
-      };
-      syncBookmark();
-      bookmarkBtn?.addEventListener("click", () => {
-        const next = localStorage.getItem(BOOKMARK_KEY) !== "1";
-        localStorage.setItem(BOOKMARK_KEY, next ? "1" : "0");
-        syncBookmark();
-        showToast(next ? "Undangan ditandai" : "Penanda dihapus");
-      });
-
-      document.getElementById("scrollTopBtn")?.addEventListener("click", () => {
+      const scrollTopBtn = document.getElementById("scrollTopBtn");
+      scrollTopBtn?.addEventListener("click", () => {
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
