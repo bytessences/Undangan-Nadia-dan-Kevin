@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta property="og:type" content="website" />
-<meta property="og:site_name" content="Pernikahan Nadia &amp; Kevin" />
-<meta property="og:title" content="Pernikahan Nadia &amp; Kevin" />
-<meta property="og:url" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/" />
-<meta property="og:image" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG" />
-<meta property="og:image:secure_url" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG" />
-<meta property="og:image:width" content="1114" />
-<meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Pernikahan Nadia &amp; Kevin" />
+  <meta property="og:title" content="Pernikahan Nadia &amp; Kevin" />
+  <meta property="og:url" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/" />
+  <meta property="og:image" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG" />
+  <meta property="og:image:secure_url" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG" />
+  <meta property="og:image:width" content="1114" />
+  <meta property="og:image:height" content="630" />
 
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Undangan Pernikahan Nadia &amp; Kevin" />
-<meta name="twitter:image" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG.PNG" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Undangan Pernikahan Nadia &amp; Kevin" />
+  <meta name="twitter:image" content="https://bytessences.github.io/Undangan-Nadia-dan-Kevin/assets/ogpreview.PNG" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#f5f3ec" />
-  <title>Nadia & Kevin</title>
+  <title>Nadia &amp; Kevin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Lora:ital,wght@0,500;0,600;1,500&family=Noto+Sans+Balinese:wght@400;600&family=Noto+Serif+Balinese:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -734,9 +734,6 @@
     .panel-card h3 { margin: 0 0 14px; font: 700 11.5px "Plus Jakarta Sans", sans-serif; letter-spacing: 0.22em; text-transform: uppercase; color: var(--terracotta-bali); }
     .account-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid rgba(94, 114, 96, 0.2); }
     .account-row:last-child { border-bottom: none; }
-    .dress-swatches { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
-    .swatch { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; background: rgba(244, 246, 242, 0.95); font: 700 11px/1 "Plus Jakarta Sans", sans-serif; color: var(--ink); }
-    .swatch i { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
 
     .witness-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 38px; }
     .witness-col { padding: 36px 30px; border-radius: var(--radius-card); background: rgba(248, 246, 240, 0.96); border: 1px solid rgba(65, 82, 67, 0.14); box-shadow: 0 10px 28px rgba(24, 34, 26, 0.1); }
@@ -826,6 +823,10 @@
   </div>
   <div class="rail" aria-hidden="true"></div>
 
+  <audio id="bgmAudio" loop preload="metadata">
+    <source src="./assets/Lukrembo%20-%20Rose%20(freetouse.com).mp3" type="audio/mpeg" />
+  </audio>
+
   <div class="floating-dock" aria-label="Kontrol melayang">
     <div class="floating-group"></div>
 
@@ -850,14 +851,14 @@
         <h3>Generator Link Tamu</h3>
         <button class="owner-close" id="ownerClose" type="button" aria-label="Tutup">×</button>
       </div>
-      <label class="owner-label" for="ownerGuestInput">Nama Tamu (tekan Enter untuk buka tab baru & salin teks WA)</label>
-      <input class="owner-input" id="ownerGuestInput" type="text" placeholder="Contoh: Budi Santoso & Keluarga" required />
+      <label class="owner-label" for="ownerGuestInput">Nama Tamu (tekan Enter untuk buka tab baru &amp; salin teks WA)</label>
+      <input class="owner-input" id="ownerGuestInput" type="text" placeholder="Contoh: Budi Santoso &amp; Keluarga" required />
       <label class="owner-label">Link Khusus Tamu</label>
       <div class="owner-link-box" id="ownerLinkBox"></div>
       <label class="owner-label" for="ownerWaPreview">Teks Siap Kirim WhatsApp</label>
       <textarea class="owner-wa-preview" id="ownerWaPreview" readonly></textarea>
       <div class="owner-actions">
-        <button class="owner-btn" id="ownerSubmitBtn" type="submit">Buat & Buka Tab</button>
+        <button class="owner-btn" id="ownerSubmitBtn" type="submit">Buat &amp; Buka Tab</button>
         <button class="owner-btn secondary" id="ownerCopyMsg" type="button">Salin Teks WA</button>
         <a class="owner-btn wa" id="ownerWaLink" href="https://wa.me/" target="_blank" rel="noopener">Buka WA</a>
       </div>
@@ -868,7 +869,7 @@
 
   <div class="curtain" id="curtain" role="dialog" aria-label="Cover Undangan">
     <div class="invite-card">
-            <h2 class="invite-names">Nadia <em>&</em> Kevin</h2>
+      <h2 class="invite-names">Nadia <em>&amp;</em> Kevin</h2>
       <div class="curtain-actions">
         <button class="curtain-btn-botanical" id="enterBtn" type="button">
           <span class="btn-text">BUKA UNDANGAN</span>
@@ -883,7 +884,7 @@
 
     <div class="hero-top">
       <div class="hero-kicker"></div>
-      <h1 class="hero-title">Nadia <em>&</em> Kevin</h1>
+      <h1 class="hero-title">Nadia <em>&amp;</em> Kevin</h1>
       <div class="hero-date">Jumat – Sabtu, 08 – 09 Januari 2027</div>
     </div>
 
@@ -960,12 +961,12 @@
               <p class="couple-parent-line"><strong>Ni Wayan Astini</strong></p>
               <p class="couple-origin">Jl. Kinibalu, Palangka, Jekan Raya Kota Palangka Raya</p>
               <a class="couple-ig" href="https://www.instagram.com/cosieas?dmpr=ZmVkaDN6Z3RkZHRk" target="_blank" rel="noopener noreferrer" aria-label="Instagram Nadia">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-              </svg>
-            </a>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
             </figcaption>
           </figure>
           <figure class="couple-screen-panel is-groom reveal" style="--i:1;">
@@ -978,12 +979,12 @@
               <p class="couple-parent-line"><strong>Nitayati, Almh.</strong></p>
               <p class="couple-origin">Jl. Kutilang, Palangka, Jekan Raya, Kalimantan Tengah</p>
               <a class="couple-ig" href="https://www.instagram.com/abelinoo._?dmpr=MXdxaHJsc2x4cjJwNA%3D%3D&amp;utm_source=qr" target="_blank" rel="noopener noreferrer" aria-label="Instagram Kevin">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                <rect x="3" y="3" width="18" height="18" rx="5"></rect>
-                <circle cx="12" cy="12" r="4"></circle>
-                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
-              </svg>
-            </a>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="3" width="18" height="18" rx="5"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+                </svg>
+              </a>
             </figcaption>
           </figure>
         </div>
@@ -1033,11 +1034,11 @@
 
       <div class="save-date-inner">
         <p class="save-date-kicker">SAVE OUR DATE</p>
-        <h2 class="save-date-names">Nadia <em>&</em> Kevin</h2>
-       <p class="save-date-kicker">Adat :</p>
+        <h2 class="save-date-names">Nadia <em>&amp;</em> Kevin</h2>
+        <p class="save-date-kicker">Adat :</p>
         <h2 class="save-date-meta">Jum'at, 08  Januari  2027 · 07.00 WIB – Selesai</h2>
         <p class="save-date-kicker"></p>
-       <p class="save-date-kicker">Resepsi :</p>
+        <p class="save-date-kicker">Resepsi :</p>
         <h2 class="save-date-meta">Sabtu, 09  Januari  2027 · 11.00 WIB – 15.00 WIB</h2>
 
         <hr class="save-date-rule" />
@@ -1085,7 +1086,7 @@
               Google Maps
             </a>
             <div class="venue-map-frame">
-              <iframe title="Peta Lokasi Adat" loading="lazy" src="https://www.google.com/maps?q=-2.2069185,113.9123976&z=17&output=embed"></iframe>
+              <iframe title="Peta Lokasi Adat" loading="lazy" src="https://www.google.com/maps?q=-2.2069185,113.9123976&amp;z=17&amp;output=embed"></iframe>
             </div>
           </article>
 
@@ -1099,7 +1100,7 @@
               Google Maps
             </a>
             <div class="venue-map-frame">
-              <iframe title="Peta Lokasi Resepsi Aula Pura Pitamaha" loading="lazy" src="https://maps.google.com/maps?q=QWV7%2B73Q%2C%20Palangka%2C%20Kec.%20Jekan%20Raya%2C%20Kota%20Palangka%20Raya&z=17&output=embed"></iframe>
+              <iframe title="Peta Lokasi Resepsi Aula Pura Pitamaha" loading="lazy" src="https://maps.google.com/maps?q=QWV7%2B73Q%2C%20Palangka%2C%20Kec.%20Jekan%20Raya%2C%20Kota%20Palangka%20Raya&amp;z=17&amp;output=embed"></iframe>
             </div>
           </article>
         </div>
@@ -1109,7 +1110,7 @@
     <section id="gallery" class="gallery-section">
       <div class="wrap">
         <div class="center">
-          <div class="label reveal" style="--i:0;">Momen Prewedding & Pernikahan</div>
+          <div class="label reveal" style="--i:0;">Momen Prewedding &amp; Pernikahan</div>
           <h2 class="reveal" style="--i:1;">Our Gallery</h2>
           <div class="filter-bar reveal" style="--i:2;">
             <button class="filter-btn active" type="button" data-filter="all">Semua</button>
@@ -1151,15 +1152,13 @@
 
           <div class="gift-panel-collapse" id="giftPanelCollapse">
             <div class="panel-card" id="giftPanelCard">
-              <h3>Amplop Digital & Tanda Kasih</h3>
+              <h3>Amplop Digital &amp; Tanda Kasih</h3>
               <div class="account-row">
                 <div>
                   <div class="sans" style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;color:var(--terracotta-bali);font-weight:700;">BCA · a.n. Kevin Abelino</div>
                   <strong style="font-size:24px;font-weight:700;">860 - 096 - 4250</strong>
                 </div>
                 <button class="btn-ghost" type="button" data-copy="8600964250">Salin</button>
-              </div>
-                </div>
               </div>
             </div>
           </div>
@@ -1171,7 +1170,7 @@
       <div class="wrap">
         <div class="center">
           <div class="label reveal" style="--i:0;">Turut Mengundang</div>
-          <h2 class="reveal" style="--i:1;">Para Saksi & Kerabat</h2>
+          <h2 class="reveal" style="--i:1;">Para Saksi &amp; Kerabat</h2>
         </div>
         <div class="witness-grid">
           <div class="witness-col reveal center" style="--i:0;">
@@ -1366,13 +1365,20 @@
         window.scrollTo({ top: 0, behavior: "smooth" });
       });
 
-      let audioCtx = null, chimeTimer = null, audioOn = false;
+      const bgmAudio = document.getElementById("bgmAudio");
       const audioBtn = document.getElementById("audioBtn");
+      let audioCtx = null, chimeTimer = null, audioOn = false, chimeActive = false;
+
+      const syncAudioUi = (playing) => {
+        audioOn = playing;
+        audioBtn?.setAttribute("aria-pressed", String(playing));
+      };
+
       const startChime = async () => {
-        if (audioOn) return;
+        if (chimeActive) return;
         audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
         await audioCtx.resume();
-        audioOn = true;
+        chimeActive = true;
         const play = () => {
           const osc = audioCtx.createOscillator();
           const gain = audioCtx.createGain();
@@ -1387,20 +1393,47 @@
         };
         play();
         chimeTimer = setInterval(play, 3600);
-        audioBtn?.setAttribute("aria-pressed", "true");
+        syncAudioUi(true);
       };
+
       const stopChime = () => {
         clearInterval(chimeTimer);
-        audioOn = false;
-        audioBtn?.setAttribute("aria-pressed", "false");
+        chimeTimer = null;
+        chimeActive = false;
       };
-      audioBtn?.addEventListener("click", () => (audioOn ? stopChime() : startChime()));
+
+      const startAudio = async () => {
+        if (bgmAudio) {
+          try {
+            await bgmAudio.play();
+            stopChime();
+            syncAudioUi(true);
+            return;
+          } catch {}
+        }
+        try {
+          await startChime();
+        } catch {
+          syncAudioUi(false);
+        }
+      };
+
+      const stopAudio = () => {
+        if (bgmAudio && !bgmAudio.paused) bgmAudio.pause();
+        stopChime();
+        syncAudioUi(false);
+      };
+
+      audioBtn?.addEventListener("click", () => (audioOn ? stopAudio() : startAudio()));
+      bgmAudio?.addEventListener("error", () => {
+        if (audioOn && !chimeActive) startChime().catch(() => {});
+      });
 
       const curtain = document.getElementById("curtain");
       document.getElementById("enterBtn")?.addEventListener("click", async () => {
         curtain.classList.add("open");
         document.body.classList.remove("locked");
-        try { await startChime(); } catch {}
+        await startAudio();
       });
 
       const items = Array.from(document.querySelectorAll(".gallery-item"));
