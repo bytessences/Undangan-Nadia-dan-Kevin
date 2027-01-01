@@ -1280,11 +1280,11 @@
 
       const params = new URLSearchParams(location.search);
       const guestParam = (params.get("kepada") || params.get("to") || "").trim();
-      const displayGuest = guestParam || "Bapak/Ibu/Saudara(i) Tamu Undangan";
+      const displayGuest = guestParam || "Nama Undangan";
       const curtainGuestEl = document.getElementById("curtainGuest");
       const heroGuestEl = document.getElementById("heroGuestName");
       const applyGuestName = (name) => {
-        const clean = (name || "").trim() || "Bapak/Ibu/Saudara(i) Tamu Undangan";
+        const clean = (name || "").trim() || "Nama Undangan";
         if (curtainGuestEl) curtainGuestEl.textContent = `Kepada Yth. ${clean}`;
         if (heroGuestEl) heroGuestEl.textContent = clean;
       };
@@ -1305,7 +1305,7 @@
         return `${base}?kepada=${encodeURIComponent(clean)}`;
       };
       const buildWaMessage = (name, url) => {
-        const clean = (name || "").trim() || "Bapak/Ibu/Saudara(i) Tamu Undangan";
+        const clean = (name || "").trim() || "Nama Undangan";
         return `Om Swastyastu,\nKepada Yth. ${clean}\n\nDengan penuh kebahagiaan kami mengundang Anda pada acara pernikahan Nadia & Kevin.\n\nBuka undangan:\n${url};
       };
       const syncOwnerPreview = () => {
@@ -1354,7 +1354,7 @@
       });
 
       document.getElementById("ownerCopyMsg")?.addEventListener("click", async () => {
-        const name = (ownerGuestInput?.value || "").trim() || "Bapak/Ibu/Saudara(i) Tamu Undangan";
+        const name = (ownerGuestInput?.value || "").trim() || "Nama Undangan";
         const url = buildGuestUrl(name);
         const msg = buildWaMessage(name, url);
         await copyText(msg);
